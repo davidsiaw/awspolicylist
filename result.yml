@@ -8096,17 +8096,23 @@ serviceMap:
     StringPrefix: backup-storage
     Actions:
     - CommitBackupJob
+    - DeleteChunk
+    - DeleteObject
     - DeleteObjects
     - DescribeBackupJob
     - GetBaseBackup
     - GetChunk
+    - GetChunks
     - GetIncrementalBaseBackup
     - GetObjectMetadata
     - ListChunks
+    - ListInProcessChunks
+    - ListInProcessObjects
     - ListObjects
     - MountCapsule
     - NotifyObjectComplete
     - PutChunk
+    - PutChunks
     - PutObject
     - StartObject
     - UpdateObjectComplete
