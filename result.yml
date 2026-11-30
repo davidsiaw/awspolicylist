@@ -636,6 +636,7 @@ serviceMap:
     - ClientWrite
     - CreateAccessPoint
     - CreateFileSystem
+    - CreateMountSession
     - CreateMountTarget
     - DeleteAccessPoint
     - DeleteFileSystem
@@ -662,6 +663,8 @@ serviceMap:
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
     - s3files:AccessPointArn
+    - s3files:AccessedViaMountTarget
+    - s3files:AccessedViaRegionalEndpoint
     - s3files:CreateAction
     HasResource: true
   AWS Audit Manager:
@@ -984,6 +987,7 @@ serviceMap:
     - AddProfileKey
     - AssociateStreamForSegments
     - BatchGetCalculatedAttributeForProfile
+    - BatchGetIntentForProfile
     - BatchGetProfile
     - CreateCalculatedAttributeDefinition
     - CreateDomain
@@ -1007,6 +1011,7 @@ serviceMap:
     - DeleteEventStream
     - DeleteEventTrigger
     - DeleteIntegration
+    - DeleteIntentDefinition
     - DeleteProfile
     - DeleteProfileKey
     - DeleteProfileObject
@@ -1029,6 +1034,7 @@ serviceMap:
     - GetEventTrigger
     - GetIdentityResolutionJob
     - GetIntegration
+    - GetIntentDefinition
     - GetMatches
     - GetObjectTypeAttributeStatistics
     - GetProfileHistoryRecord
@@ -1062,6 +1068,7 @@ serviceMap:
     - ListEventTriggers
     - ListIdentityResolutionJobs
     - ListIntegrations
+    - ListIntentTypes
     - ListObjectTypeAttributeValues
     - ListObjectTypeAttributes
     - ListProfileAttributeValues
@@ -1082,6 +1089,7 @@ serviceMap:
     - MergeProfiles
     - PutDomainObjectType
     - PutIntegration
+    - PutIntentDefinition
     - PutProfileObject
     - PutProfileObjectType
     - PutSegmentSubscription
@@ -2042,6 +2050,35 @@ serviceMap:
     - UpdateResolverRule
     ARNFormat: arn:aws:route53resolver:${Region}:${Account}:${ResourceType}/${ResourceId}
     ARNRegex: "^arn:aws:route53resolver:.+:.+:.+"
+    conditionKeys:
+    - aws:RequestTag/${TagKey}
+    - aws:ResourceTag/${TagKey}
+    - aws:TagKeys
+    HasResource: true
+  AWS IAM CredentialBroker:
+    StringPrefix: credentialbroker
+    Actions:
+    - Authorize
+    - Callback
+    - CompleteOAuthSessionBinding
+    - CreateCredentialProvider
+    - CreateCredentialProviderPool
+    - DeleteCredentialProvider
+    - DeleteCredentialProviderPool
+    - GetApiKey
+    - GetCredentialProvider
+    - GetCredentialProviderPool
+    - GetOAuthToken
+    - ListCredentialProviderPools
+    - ListCredentialProviders
+    - ListTagsForResource
+    - StartOAuthSession
+    - TagResource
+    - UntagResource
+    - UpdateCredentialProvider
+    - UpdateCredentialProviderPool
+    ARNFormat: arn:aws:credentialbroker:${Region}:${Account}:${ResourceType}/${ResourcePath}
+    ARNRegex: "^arn:aws:credentialbroker:.+:.+:.+"
     conditionKeys:
     - aws:RequestTag/${TagKey}
     - aws:ResourceTag/${TagKey}
@@ -3311,6 +3348,51 @@ serviceMap:
     Actions:
     - ListRecommendedActions
     HasResource: false
+  AWS Backup External:
+    StringPrefix: backup-external
+    Actions:
+    - AppliancePlatform
+    - AssociateDisk
+    - CreateAppliance
+    - CreateResourceProvider
+    - DeleteAppliance
+    - DeleteNode
+    - DeleteResourceProvider
+    - DeleteResourceTarget
+    - GetActivationCredentials
+    - GetAgentDownload
+    - GetAgentUpgradeSettings
+    - GetAppliance
+    - GetApplianceSizingRecommendation
+    - GetNode
+    - GetResourceProvider
+    - GetResourceTarget
+    - ListAppliances
+    - ListDisks
+    - ListNodes
+    - ListResourceProviders
+    - ListResourceTargets
+    - ListTags
+    - PutAgentUpgradeSettings
+    - StartBackupJob
+    - StartCopyJob
+    - StartResourceProviderAgentUpgrade
+    - StartResourceProviderMigration
+    - StartResourceProviderSync
+    - StartRestoreJob
+    - TagResource
+    - UntagResource
+    - UpdateAppliance
+    - UpdateResourceProvider
+    - UpdateResourceTarget
+    - VerifyNodes
+    ARNFormat: arn:aws:backup-external:${Region}:${Account}:${ResourceType}:${ResourceId}
+    ARNRegex: "^arn:aws:backup-external:.+:.+:.+:.+"
+    conditionKeys:
+    - aws:RequestTag/${TagKey}
+    - aws:ResourceTag/${TagKey}
+    - aws:TagKeys
+    HasResource: true
   AWS FinOps Agent:
     StringPrefix: finops-agent
     Actions:
@@ -4286,6 +4368,8 @@ serviceMap:
     - DeleteAcmeEndpoint
     - DeleteAcmeExternalAccountBinding
     - DeleteCertificate
+    - DeleteMemberCertificate
+    - DeleteMemberCertificateAuthority
     - DescribeAcmeAccount
     - DescribeAcmeDomainValidation
     - DescribeAcmeEndpoint
@@ -4295,6 +4379,8 @@ serviceMap:
     - GetAccountConfiguration
     - GetAcmeExternalAccountBindingCredentials
     - GetCertificate
+    - GetInventoryConfiguration
+    - GetInventoryInsights
     - ImportCertificate
     - ListAcmeAccounts
     - ListAcmeDomainValidations
@@ -4302,23 +4388,34 @@ serviceMap:
     - ListAcmeExternalAccountBindings
     - ListCertificateDomainValidations
     - ListCertificates
+    - ListInventoryFindings
+    - ListInventoryRelatedResources
+    - ListInventoryUsages
     - ListTagsForCertificate
     - ListTagsForResource
     - PutAccountConfiguration
+    - PutInventoryConfiguration
     - RemoveTagsFromCertificate
     - RenewCertificate
+    - RenewMemberCertificate
     - RequestCertificate
     - ResendValidationEmail
+    - RestoreMemberCertificateAuthority
     - RevokeAcmeAccount
     - RevokeAcmeExternalAccountBinding
     - RevokeCertificate
+    - RevokeMemberCertificate
+    - RevokeMemberIssuedCertificate
     - SearchCertificates
+    - SearchInventory
     - TagResource
     - UntagResource
     - UpdateAcmeDomainValidation
     - UpdateAcmeEndpoint
     - UpdateCertificate
     - UpdateCertificateOptions
+    - UpdateMemberCertificateAuthority
+    - UpdateMemberCertificateOptions
     ARNFormat: arn:aws:acm:${Region}:${Account}:${ArnType}/${ResourceId}
     ARNRegex: "^arn:aws:acm:.+:[0-9]+:.+"
     conditionKeys:
@@ -4328,6 +4425,9 @@ serviceMap:
     - acm:DomainNames
     - acm:Export
     - acm:KeyAlgorithm
+    - acm:MemberAccountId
+    - acm:MemberRegion
+    - acm:MemberResourceArn
     - acm:ValidationMethod
     - aws:RequestTag/${TagKey}
     - aws:ResourceTag/${TagKey}
@@ -5740,6 +5840,7 @@ serviceMap:
     - GetSession
     - GetSessionEndpoint
     - GetStudioSessionMapping
+    - GetSystemTablesConfiguration
     - LinkRepository
     - ListBootstrapActions
     - ListClusters
@@ -5765,6 +5866,7 @@ serviceMap:
     - PutAutoTerminationPolicy
     - PutBlockPublicAccessConfiguration
     - PutManagedScalingPolicy
+    - PutSystemTablesConfiguration
     - PutWorkspaceAccess
     - RemoveAutoScalingPolicy
     - RemoveAutoTerminationPolicy
@@ -6336,6 +6438,7 @@ serviceMap:
     - AssociateContextStore
     - AssociateCustomerGateway
     - AssociateLink
+    - AssociateNetworkScopePrincipal
     - AssociateTransitGatewayConnectPeer
     - CreateConnectAttachment
     - CreateConnectPeer
@@ -6347,8 +6450,12 @@ serviceMap:
     - CreateDirectConnectGatewayAttachment
     - CreateGlobalNetwork
     - CreateLink
+    - CreateNetworkScope
     - CreateSite
     - CreateSiteToSiteVpnAttachment
+    - CreateSseConnect
+    - CreateSseConnectAttachment
+    - CreateSseConnectTransitGatewayAttachment
     - CreateTransitGatewayPeering
     - CreateTransitGatewayRouteTableAttachment
     - CreateVpcAttachment
@@ -6362,15 +6469,19 @@ serviceMap:
     - DeleteDevice
     - DeleteGlobalNetwork
     - DeleteLink
+    - DeleteNetworkScope
     - DeletePeering
     - DeleteResourcePolicy
     - DeleteSite
+    - DeleteSseConnect
+    - DeleteSseConnectTransitGatewayAttachment
     - DeregisterTransitGateway
     - DescribeGlobalNetworks
     - DisassociateConnectPeer
     - DisassociateContextStore
     - DisassociateCustomerGateway
     - DisassociateLink
+    - DisassociateNetworkScopePrincipal
     - DisassociateTransitGatewayConnectPeer
     - ExecuteCoreNetworkChangeSet
     - GetConnectAttachment
@@ -6393,11 +6504,16 @@ serviceMap:
     - GetNetworkResourceRelationships
     - GetNetworkResources
     - GetNetworkRoutes
+    - GetNetworkScope
     - GetNetworkTelemetry
     - GetResourcePolicy
     - GetRouteAnalysis
     - GetSiteToSiteVpnAttachment
     - GetSites
+    - GetSseConnect
+    - GetSseConnectAttachment
+    - GetSseConnectRoutes
+    - GetSseConnectTransitGatewayAttachment
     - GetTransitGatewayConnectPeerAssociations
     - GetTransitGatewayPeering
     - GetTransitGatewayRegistrations
@@ -6411,20 +6527,29 @@ serviceMap:
     - ListContextStoreAssociations
     - ListContextStores
     - ListContexts
+    - ListCoreNetworkDryRunRoutes
     - ListCoreNetworkPolicyVersions
     - ListCoreNetworkPrefixListAssociations
     - ListCoreNetworkRoutingInformation
     - ListCoreNetworks
+    - ListFindings
+    - ListNetworkScopePrincipals
+    - ListNetworkScopes
     - ListOrganizationServiceAccessStatus
     - ListPeerings
+    - ListSSERegions
+    - ListSseConnectTransitGatewayAttachments
+    - ListSseConnects
     - ListTagsForResource
     - PutAttachmentRoutingPolicyLabel
     - PutCoreNetworkPolicy
     - PutResourcePolicy
+    - QueryTopology
     - RegisterTransitGateway
     - RejectAttachment
     - RemoveAttachmentRoutingPolicyLabel
     - RestoreCoreNetworkPolicyVersion
+    - StartCoreNetworkPolicyDryRun
     - StartOrganizationServiceAccessUpdate
     - StartRouteAnalysis
     - TagResource
@@ -6438,7 +6563,9 @@ serviceMap:
     - UpdateGlobalNetwork
     - UpdateLink
     - UpdateNetworkResourceMetadata
+    - UpdateNetworkScope
     - UpdateSite
+    - UpdateSseConnect
     - UpdateVpcAttachment
     ARNFormat: arn:aws:networkmanager::${Account}:${ResourceType}/${ResourceName}
     ARNRegex: "^arn:aws:networkmanager::.+:.+"
@@ -8267,6 +8394,7 @@ serviceMap:
     - CreateBackupVault
     - CreateFramework
     - CreateLegalHold
+    - CreateLocalBackupVault
     - CreateLogicallyAirGappedBackupVault
     - CreateReportPlan
     - CreateRestoreAccessBackupVault
@@ -9072,6 +9200,20 @@ serviceMap:
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
     HasResource: true
+  Amazon S3 Files Endpoint:
+    StringPrefix: s3files-endpoint
+    Actions:
+    - ClientMount
+    - ClientRootAccess
+    - ClientWrite
+    ARNFormat: arn:aws:s3files:${Region}:${Account}:${ResourceType}/${ResourcePath}
+    ARNRegex: "^arn:aws:s3files:.+"
+    conditionKeys:
+    - aws:ResourceTag/${TagKey}
+    - s3files:AccessPointArn
+    - s3files:AccessedViaMountTarget
+    - s3files:AccessedViaRegionalEndpoint
+    HasResource: true
   AWS Device Farm:
     StringPrefix: devicefarm
     Actions:
@@ -9547,26 +9689,46 @@ serviceMap:
   Amazon Elastic Container Registry Public:
     StringPrefix: ecr-public
     Actions:
+    - AssociateRepositories
     - BatchCheckLayerAvailability
     - BatchDeleteImage
     - CompleteLayerUpload
+    - CreatePremiumRepository
     - CreateRepository
+    - DeletePremiumRepository
+    - DeletePremiumRepositoryPolicy
     - DeleteRepository
     - DeleteRepositoryPolicy
+    - DescribeEntitledImageTags
+    - DescribeEntitledImages
+    - DescribeEntitledRepositories
+    - DescribeImageScanFindings
     - DescribeImageTags
     - DescribeImages
+    - DescribePremiumRepositories
     - DescribeRegistries
     - DescribeRepositories
+    - DisassociateRepositories
     - GetAuthorizationToken
+    - GetDownloadUrlForPublisherReport
+    - GetPremiumImage
+    - GetPremiumRepositoryCatalogData
+    - GetPremiumRepositoryPolicy
     - GetRegistryCatalogData
     - GetRepositoryCatalogData
     - GetRepositoryPolicy
     - InitiateLayerUpload
+    - ListPublisherReports
     - ListTagsForResource
     - PutImage
+    - PutPremiumRepositoryCatalogData
+    - PutPremiumRepositoryProducts
     - PutRegistryCatalogData
     - PutRepositoryCatalogData
+    - SetImageStatus
+    - SetPremiumRepositoryPolicy
     - SetRepositoryPolicy
+    - SetRepositoryState
     - TagResource
     - UntagResource
     - UploadLayerPart
@@ -11565,6 +11727,20 @@ serviceMap:
     - aws:RequestTag/${TagKey}
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
+    HasResource: true
+  Amazon Elastic File System Endpoint:
+    StringPrefix: elasticfilesystem-endpoint
+    Actions:
+    - ClientMount
+    - ClientRootAccess
+    - ClientWrite
+    ARNFormat: arn:aws:elasticfilesystem:${Region}:${Account}:${ResourceType}/${ResourcePath}
+    ARNRegex: "^arn:aws:elasticfilesystem:.+"
+    conditionKeys:
+    - aws:ResourceTag/${TagKey}
+    - elasticfilesystem:AccessPointArn
+    - elasticfilesystem:AccessedViaMountTarget
+    - elasticfilesystem:AccessedViaRegionalEndpoint
     HasResource: true
   AWS Health APIs and Notifications:
     StringPrefix: health
@@ -14641,6 +14817,7 @@ serviceMap:
     - ClientWrite
     - CreateAccessPoint
     - CreateFileSystem
+    - CreateMountSession
     - CreateMountTarget
     - CreateReplicationConfiguration
     - CreateTags
@@ -14681,6 +14858,7 @@ serviceMap:
     - aws:TagKeys
     - elasticfilesystem:AccessPointArn
     - elasticfilesystem:AccessedViaMountTarget
+    - elasticfilesystem:AccessedViaRegionalEndpoint
     - elasticfilesystem:CreateAction
     - elasticfilesystem:Encrypted
     HasResource: true
@@ -14688,6 +14866,7 @@ serviceMap:
     StringPrefix: glue
     Actions:
     - AccessDataQualityRuntimeConfiguration
+    - AssociateGlossaryTerms
     - AuthorizeInboundIntegration
     - BatchCreatePartition
     - BatchDeleteConnection
@@ -14698,6 +14877,7 @@ serviceMap:
     - BatchGetCrawlers
     - BatchGetCustomEntityTypes
     - BatchGetDevEndpoints
+    - BatchGetIterableForms
     - BatchGetJobs
     - BatchGetPartition
     - BatchGetStageFiles
@@ -14722,6 +14902,8 @@ serviceMap:
     - CreateDataQualityRuleset
     - CreateDatabase
     - CreateDevEndpoint
+    - CreateGlossary
+    - CreateGlossaryTerm
     - CreateGlueIdentityCenterConfiguration
     - CreateInboundIntegration
     - CreateIntegration
@@ -14742,6 +14924,8 @@ serviceMap:
     - CreateUsageProfile
     - CreateUserDefinedFunction
     - CreateWorkflow
+    - DeleteAsset
+    - DeleteAttachment
     - DeleteBlueprint
     - DeleteCatalog
     - DeleteClassifier
@@ -14756,6 +14940,9 @@ serviceMap:
     - DeleteDataQualityRuleset
     - DeleteDatabase
     - DeleteDevEndpoint
+    - DeleteFormType
+    - DeleteGlossary
+    - DeleteGlossaryTerm
     - DeleteGlueIdentityCenterConfiguration
     - DeleteIntegration
     - DeleteIntegrationResourceProperty
@@ -14782,7 +14969,10 @@ serviceMap:
     - DescribeEntity
     - DescribeInboundIntegrations
     - DescribeIntegrations
+    - DisassociateGlossaryTerms
     - FederateAuthorization
+    - GetAsset
+    - GetAssetType
     - GetBlueprint
     - GetBlueprintRun
     - GetBlueprintRuns
@@ -14805,6 +14995,7 @@ serviceMap:
     - GetCustomEntityType
     - GetDashboardUrl
     - GetDataCatalogEncryptionSettings
+    - GetDataCatalogExportConfiguration
     - GetDataPreviewStatement
     - GetDataQualityEvaluationConfig
     - GetDataQualityModel
@@ -14822,7 +15013,10 @@ serviceMap:
     - GetEnvironment
     - GetExecutors
     - GetExecutorsThreads
+    - GetFormType
     - GetGeneratedCode
+    - GetGlossary
+    - GetGlossaryTerm
     - GetGlueIdentityCenterConfiguration
     - GetIntegrationResourceProperty
     - GetIntegrationTableProperties
@@ -14832,12 +15026,14 @@ serviceMap:
     - GetJobRuns
     - GetJobUpgradeAnalysis
     - GetJobs
+    - GetLineageNode
     - GetLogParsingStatus
     - GetMLTaskRun
     - GetMLTaskRuns
     - GetMLTransform
     - GetMLTransforms
     - GetMapping
+    - GetMaterializedViewRefreshTaskRun
     - GetNotebookInstanceStatus
     - GetPartition
     - GetPartitionIndexes
@@ -14868,6 +15064,7 @@ serviceMap:
     - GetStorageUnit
     - GetSystemLogsForJobRun
     - GetSystemLogsForSession
+    - GetSystemTable
     - GetTable
     - GetTableOptimizer
     - GetTableVersion
@@ -14886,6 +15083,7 @@ serviceMap:
     - GlueNotebookAuthorize
     - GlueNotebookRefreshCredentials
     - ImportCatalogToGlue
+    - ListAssetTypes
     - ListBlueprints
     - ListColumnStatisticsTaskRuns
     - ListConnectionTypes
@@ -14899,11 +15097,16 @@ serviceMap:
     - ListDataQualityRulesets
     - ListDevEndpoints
     - ListEntities
+    - ListFormTypes
+    - ListGlossaries
+    - ListGlossaryTerms
     - ListIntegrationResourceProperties
     - ListIntegrationTableProperties
+    - ListIterableForms
     - ListJobUpgradeAnalyses
     - ListJobs
     - ListMLTransforms
+    - ListMaterializedViewRefreshTaskRuns
     - ListRegistries
     - ListSchemaVersions
     - ListSchemas
@@ -14917,10 +15120,15 @@ serviceMap:
     - ModifyIntegration
     - NotifyEvent
     - PassConnection
+    - PostLineageEvent
     - PublishDataQuality
+    - PutAsset
+    - PutAttachment
     - PutDataCatalogEncryptionSettings
+    - PutDataCatalogExportConfiguration
     - PutDataQualityProfileAnnotation
     - PutDataQualityStatisticAnnotation
+    - PutFormType
     - PutResourcePolicy
     - PutSchemaVersionMetadata
     - PutWorkflowRunProperties
@@ -14935,6 +15143,7 @@ serviceMap:
     - ResumeWorkflowRun
     - RunDataPreviewStatement
     - RunStatement
+    - SearchAssets
     - SearchTables
     - SendFeedback
     - SendRecipeAction
@@ -14952,6 +15161,7 @@ serviceMap:
     - StartJobUpgradeAnalysis
     - StartMLEvaluationTaskRun
     - StartMLLabelingSetGenerationTaskRun
+    - StartMaterializedViewRefreshTaskRun
     - StartNotebook
     - StartTrigger
     - StartWorkflowRun
@@ -14960,6 +15170,7 @@ serviceMap:
     - StopCrawler
     - StopCrawlerSchedule
     - StopJobUpgradeAnalysis
+    - StopMaterializedViewRefreshTaskRun
     - StopSession
     - StopTrigger
     - StopWorkflowRun
@@ -14967,6 +15178,7 @@ serviceMap:
     - TerminateNotebook
     - TestConnection
     - UntagResource
+    - UpdateAsset
     - UpdateBlueprint
     - UpdateCatalog
     - UpdateClassifier
@@ -14980,6 +15192,8 @@ serviceMap:
     - UpdateDataQualityRuleset
     - UpdateDatabase
     - UpdateDevEndpoint
+    - UpdateGlossary
+    - UpdateGlossaryTerm
     - UpdateGlueIdentityCenterConfiguration
     - UpdateIntegrationResourceProperty
     - UpdateIntegrationTableProperties
@@ -14990,6 +15204,7 @@ serviceMap:
     - UpdateRegistry
     - UpdateSchema
     - UpdateSourceControlFromJob
+    - UpdateSystemTable
     - UpdateTable
     - UpdateTableOptimizer
     - UpdateTrigger
@@ -16583,6 +16798,7 @@ serviceMap:
     - GetBucketAbac
     - GetBucketAcl
     - GetBucketCORS
+    - GetBucketDefaultStorageClass
     - GetBucketLocation
     - GetBucketLogging
     - GetBucketMetadataTableConfiguration
@@ -16598,6 +16814,7 @@ serviceMap:
     - GetBucketWebsite
     - GetDataAccess
     - GetEncryptionConfiguration
+    - GetIncompleteUpload
     - GetIntelligentTieringConfiguration
     - GetInventoryConfiguration
     - GetJobTagging
@@ -16660,6 +16877,7 @@ serviceMap:
     - PutBucketAbac
     - PutBucketAcl
     - PutBucketCORS
+    - PutBucketDefaultStorageClass
     - PutBucketLogging
     - PutBucketNotification
     - PutBucketObjectLockConfiguration
@@ -16778,6 +16996,7 @@ serviceMap:
     Actions:
     - AccessModelPackage
     - AddAssociation
+    - AddCandidate
     - AddInferenceGateway
     - AddTags
     - AssociateTrialComponent
@@ -16813,6 +17032,7 @@ serviceMap:
     - CreateCompilationJob
     - CreateComputeQuota
     - CreateContext
+    - CreateConversation
     - CreateDataQualityJobDefinition
     - CreateDeviceFleet
     - CreateDomain
@@ -16838,6 +17058,7 @@ serviceMap:
     - CreateInferenceRouter
     - CreateJob
     - CreateLabelingJob
+    - CreateLeaderboard
     - CreateLineageGroupPolicy
     - CreateMlflowApp
     - CreateMlflowTrackingServer
@@ -16846,6 +17067,7 @@ serviceMap:
     - CreateModelCard
     - CreateModelCardExportJob
     - CreateModelExplainabilityJobDefinition
+    - CreateModelMonitorConfig
     - CreateModelPackage
     - CreateModelPackageGroup
     - CreateModelQualityJobDefinition
@@ -16884,6 +17106,7 @@ serviceMap:
     - DeleteAppImageConfig
     - DeleteArtifact
     - DeleteAssociation
+    - DeleteCandidate
     - DeleteCluster
     - DeleteClusterExtension
     - DeleteClusterSchedulerConfig
@@ -16891,6 +17114,7 @@ serviceMap:
     - DeleteCompilationJob
     - DeleteComputeQuota
     - DeleteContext
+    - DeleteConversation
     - DeleteDataQualityJobDefinition
     - DeleteDeviceFleet
     - DeleteDomain
@@ -16915,6 +17139,7 @@ serviceMap:
     - DeleteInferenceExperiment
     - DeleteInferenceRouter
     - DeleteJob
+    - DeleteLeaderboard
     - DeleteLineageGroupPolicy
     - DeleteMlflowApp
     - DeleteMlflowTrackingServer
@@ -16922,6 +17147,7 @@ serviceMap:
     - DeleteModelBiasJobDefinition
     - DeleteModelCard
     - DeleteModelExplainabilityJobDefinition
+    - DeleteModelMonitorConfig
     - DeleteModelPackage
     - DeleteModelPackageGroup
     - DeleteModelPackageGroupPolicy
@@ -17040,12 +17266,18 @@ serviceMap:
     - ExecuteSamplingOperation
     - ExecuteTrainingOperation
     - ExtendTrainingPlan
+    - GetAgentSession
+    - GetCandidate
     - GetCapacityReservationUsage
+    - GetConversation
     - GetDeployments
     - GetDeviceFleetReport
     - GetDeviceRegistration
     - GetEndpointPolicy
+    - GetLeaderboard
     - GetLineageGroupPolicy
+    - GetModelMonitorConfig
+    - GetModelMonitorExecution
     - GetModelPackageGroupPolicy
     - GetRecord
     - GetResourcePolicy
@@ -17055,6 +17287,7 @@ serviceMap:
     - GetSearchSuggestions
     - GetTrainingOperationResult
     - ImportHubContent
+    - InvokeAgent
     - InvokeEndpoint
     - InvokeEndpointAsync
     - InvokeEndpointWithResponseStream
@@ -17073,6 +17306,7 @@ serviceMap:
     - ListArtifacts
     - ListAssociations
     - ListAutoMLJobs
+    - ListCandidates
     - ListCandidatesForAutoMLJob
     - ListCapacityReservations
     - ListClusterEvents
@@ -17085,6 +17319,7 @@ serviceMap:
     - ListCompilationJobs
     - ListComputeQuotas
     - ListContexts
+    - ListConversations
     - ListDataQualityJobDefinitions
     - ListDeviceFleets
     - ListDevices
@@ -17115,6 +17350,7 @@ serviceMap:
     - ListJobs
     - ListLabelingJobs
     - ListLabelingJobsForWorkteam
+    - ListLeaderboards
     - ListLineageGroups
     - ListMlflowApps
     - ListMlflowTrackingServers
@@ -17124,6 +17360,8 @@ serviceMap:
     - ListModelCards
     - ListModelExplainabilityJobDefinitions
     - ListModelMetadata
+    - ListModelMonitorConfigs
+    - ListModelMonitorExecutions
     - ListModelPackageGroups
     - ListModelPackages
     - ListModelQualityJobDefinitions
@@ -17164,6 +17402,8 @@ serviceMap:
     - ListUserProfiles
     - ListWorkforces
     - ListWorkteams
+    - MoveClusterNodesFrom
+    - MoveClusterNodesTo
     - PutEndpointPolicy
     - PutLineageGroupPolicy
     - PutModelPackageGroupPolicy
@@ -17184,6 +17424,8 @@ serviceMap:
     - SendPipelineExecutionStepFailure
     - SendPipelineExecutionStepSuccess
     - SendSharedModelEvent
+    - SendTurnAction
+    - StartAgentSession
     - StartClusterHealthCheck
     - StartEdgeDeploymentStage
     - StartHumanLoop
@@ -17216,6 +17458,7 @@ serviceMap:
     - StopTransformJob
     - TrainHubModel
     - UpdateAction
+    - UpdateAgentSession
     - UpdateAppImageConfig
     - UpdateArtifact
     - UpdateCluster
@@ -17226,6 +17469,7 @@ serviceMap:
     - UpdateCodeRepository
     - UpdateComputeQuota
     - UpdateContext
+    - UpdateConversation
     - UpdateDeviceFleet
     - UpdateDevices
     - UpdateDomain
@@ -17247,6 +17491,7 @@ serviceMap:
     - UpdateMlflowApp
     - UpdateMlflowTrackingServer
     - UpdateModelCard
+    - UpdateModelMonitorConfig
     - UpdateModelPackage
     - UpdateMonitoringAlert
     - UpdateMonitoringSchedule
@@ -17273,6 +17518,7 @@ serviceMap:
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
     - sagemaker:AcceleratorTypes
+    - sagemaker:AgentType
     - sagemaker:AppNetworkAccessType
     - sagemaker:AuthMode
     - sagemaker:BearerTokenType
@@ -19471,6 +19717,12 @@ serviceMap:
     Actions:
     - PutCertificateTelemetry
     HasResource: false
+  AWS Glue Data Catalog:
+    StringPrefix: aws-catalog
+    Actions:
+    - GetCatalogDiscovery
+    - PutCatalogDiscovery
+    HasResource: false
   AWS IoT Jobs DataPlane:
     StringPrefix: iotjobsdata
     Actions:
@@ -19994,12 +20246,29 @@ serviceMap:
     StringPrefix: workspaces
     Actions:
     - AcceptAccountLinkInvitation
+    - AllowVendedLogDeliveryForResource
+    - AssociateAccountModels
+    - AssociateAgentEnforcedPolicy
     - AssociateConnectionAlias
     - AssociateIpGroups
+    - AssociateWorkspaceAgenticConnectors
+    - AssociateWorkspaceAgenticContexts
     - AssociateWorkspaceApplication
+    - AssociateWorkspaceEnforcedPolicy
+    - AssociateWorkspaceModels
     - AuthorizeIpRules
+    - BatchGetAgentEnforcedPolicy
+    - BatchGetAgentRuntime
+    - BatchGetAgenticConnector
+    - BatchGetAgenticContextMetadata
+    - BatchGetAgenticPersonaConfiguration
+    - BatchGetModel
+    - BatchGetWorkspaceEnforcedPolicy
     - CopyWorkspaceImage
     - CreateAccountLinkInvitation
+    - CreateAgentEnforcedPolicy
+    - CreateAgenticContext
+    - CreateAgenticPersonaConfiguration
     - CreateConnectClientAddIn
     - CreateConnectionAlias
     - CreateIpGroup
@@ -20008,10 +20277,14 @@ serviceMap:
     - CreateTags
     - CreateUpdatedWorkspaceImage
     - CreateWorkspaceBundle
+    - CreateWorkspaceEnforcedPolicy
     - CreateWorkspaceImage
     - CreateWorkspaces
     - CreateWorkspacesPool
     - DeleteAccountLinkInvitation
+    - DeleteAgentEnforcedPolicy
+    - DeleteAgenticContext
+    - DeleteAgenticPersonaConfiguration
     - DeleteClientBranding
     - DeleteConnectClientAddIn
     - DeleteConnectionAlias
@@ -20019,6 +20292,7 @@ serviceMap:
     - DeleteRootClientCertificate
     - DeleteTags
     - DeleteWorkspaceBundle
+    - DeleteWorkspaceEnforcedPolicy
     - DeleteWorkspaceImage
     - DeployWorkspaceApplications
     - DeregisterWorkspaceDirectory
@@ -20048,10 +20322,17 @@ serviceMap:
     - DescribeWorkspacesPoolSessions
     - DescribeWorkspacesPools
     - DirectoryAccessManagement
+    - DisassociateAccountModels
     - DisassociateConnectionAlias
     - DisassociateIpGroups
+    - DisassociateWorkspaceAgenticConnectors
+    - DisassociateWorkspaceAgenticContexts
     - DisassociateWorkspaceApplication
+    - DisassociateWorkspaceModels
     - GetAccountLink
+    - GetAgenticAccountSetup
+    - GetAgenticContext
+    - GetAgenticWorkspaceConfiguration
     - GetTroubleshootingRecommendation
     - GetWorkspaceProactiveRecommendation
     - ImportClientBranding
@@ -20060,8 +20341,15 @@ serviceMap:
     - InvokeOnboardingAgent
     - InvokeTroubleshootingInvestigation
     - ListAccountLinks
+    - ListAccountModels
+    - ListAgentEnforcedPolicies
+    - ListAgenticConnectors
+    - ListAgenticContexts
+    - ListAgenticPersonaConfigurations
     - ListAvailableManagementCidrRanges
+    - ListSupportedModels
     - ListTroubleshootingRecommendations
+    - ListWorkspaceEnforcedPolicies
     - ListWorkspaceProactiveRecommendationResources
     - ListWorkspaceProactiveRecommendations
     - MigrateWorkspace
@@ -20083,6 +20371,7 @@ serviceMap:
     - RejectAccountLinkInvitation
     - RestoreWorkspace
     - RevokeIpRules
+    - StartAgenticAccountSetup
     - StartWorkspaces
     - StartWorkspacesPool
     - StopWorkspaces
@@ -20091,6 +20380,7 @@ serviceMap:
     - TerminateWorkspaces
     - TerminateWorkspacesPool
     - TerminateWorkspacesPoolSession
+    - UpdateAgenticConnectorActivationStatus
     - UpdateConnectClientAddIn
     - UpdateConnectionAliasPermission
     - UpdateConsent
@@ -28071,10 +28361,13 @@ serviceMap:
     - AddDatasetExamples
     - AllowVendedLogDeliveryForResource
     - AuthorizeAction
+    - AuthorizePaymentIntent
     - BatchCreateMemoryRecords
     - BatchDeleteMemoryRecords
     - BatchPutGatewayRateLimits
     - BatchUpdateMemoryRecords
+    - CancelPaymentIntent
+    - CapturePaymentIntent
     - CompleteResourceTokenAuth
     - ConnectBrowserAutomationStream
     - ConnectBrowserLiveViewStream
@@ -28084,6 +28377,7 @@ serviceMap:
     - CreateApiKeyCredentialProvider
     - CreateBrowser
     - CreateBrowserProfile
+    - CreateBuyerApprovalUrl
     - CreateCapacityProvider
     - CreateCodeInterpreter
     - CreateConfigurationBundle
@@ -28104,6 +28398,7 @@ serviceMap:
     - CreatePaymentConnector
     - CreatePaymentCredentialProvider
     - CreatePaymentInstrument
+    - CreatePaymentIntent
     - CreatePaymentManager
     - CreatePaymentSession
     - CreatePolicy
@@ -28190,6 +28485,7 @@ serviceMap:
     - GetPaymentCredentialProvider
     - GetPaymentInstrument
     - GetPaymentInstrumentBalance
+    - GetPaymentIntent
     - GetPaymentManager
     - GetPaymentSession
     - GetPolicy
@@ -28211,6 +28507,7 @@ serviceMap:
     - GetWorkloadAccessTokenForUserId
     - GetWorkloadIdentity
     - IngestData
+    - InitiatePaymentIntent
     - InvokeAgentRuntime
     - InvokeAgentRuntimeCommand
     - InvokeAgentRuntimeCommandShell
@@ -28287,6 +28584,7 @@ serviceMap:
     - PutSystemLogEvents
     - ResetTokenVaultKeyMaterial
     - RetrieveMemoryRecords
+    - RotatePaymentConnectorCredentials
     - SaveBrowserSessionProfile
     - SearchRegistryRecords
     - SetTokenVaultCMK
@@ -29210,6 +29508,7 @@ serviceMap:
     - CreateTable
     - CreateTableBucket
     - DeleteNamespace
+    - DeleteStorageLensConfiguration
     - DeleteTable
     - DeleteTableBucket
     - DeleteTableBucketEncryption
@@ -29219,7 +29518,10 @@ serviceMap:
     - DeleteTablePolicy
     - DeleteTableReplication
     - DisassociateTableReplication
+    - GetChannel
     - GetNamespace
+    - GetStorageLensConfiguration
+    - GetStorageLensDashboard
     - GetTable
     - GetTableBucket
     - GetTableBucketEncryption
@@ -29242,10 +29544,12 @@ serviceMap:
     - GetTableReplicationStatus
     - GetTableStorageClass
     - ListNamespaces
+    - ListStorageLensConfigurations
     - ListTableBuckets
     - ListTableMigrations
     - ListTables
     - ListTagsForResource
+    - PutStorageLensConfiguration
     - PutTableBucketEncryption
     - PutTableBucketLogging
     - PutTableBucketMaintenanceConfiguration
