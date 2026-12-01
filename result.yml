@@ -10373,10 +10373,13 @@ serviceMap:
     - ListRegistries
     - ListRegistryRecords
     - ListTagsForResource
+    - PutRecordVisibilityConfiguration
     - PutResourcePolicy
+    - QuarantineRegisteredWorkload
     - SearchDiscoverableRegistryRecords
     - SubmitRegistryRecordForApproval
     - TagResource
+    - UnquarantineRegisteredWorkload
     - UntagResource
     - UpdatePublisherAssociationApprovalStatus
     - UpdateRegistry
@@ -10463,8 +10466,12 @@ serviceMap:
     - CreateConnectedAccount
     - CreateFinancingApplication
     - CreatePaymentInstrument
+    - CreatePaymentsManagerIntegration
+    - CreatePaymentsManagerIntegrationUser
     - DeleteConnectedAccount
     - DeletePaymentInstrument
+    - DeletePaymentsManagerIntegration
+    - DeletePaymentsManagerIntegrationUser
     - GetAccountBalance
     - GetConnectedAccount
     - GetFinancialRecord
@@ -10474,6 +10481,7 @@ serviceMap:
     - GetFinancingOption
     - GetPaymentInstrument
     - GetPaymentStatus
+    - GetPaymentsManagerIntegration
     - ListConnectedAccounts
     - ListFinancialRecords
     - ListFinancingApplications
@@ -10483,6 +10491,8 @@ serviceMap:
     - ListPaymentPreferences
     - ListPaymentProgramOptions
     - ListPaymentProgramStatus
+    - ListPaymentsManagerIntegrationUsers
+    - ListPaymentsManagerIntegrations
     - ListTagsForResource
     - MakePayment
     - TagResource
@@ -10490,6 +10500,7 @@ serviceMap:
     - UpdateFinancingApplication
     - UpdatePaymentInstrument
     - UpdatePaymentPreferences
+    - UpdatePaymentsManagerIntegration
     ARNFormat: arn:aws:payments::${Account}:${ResourceType}:${ResourceId}
     ARNRegex: "^arn:aws:payments::.+"
     conditionKeys:
@@ -10814,6 +10825,10 @@ serviceMap:
     - AgenticRetrieveStream
     - AllowVendedLogDeliveryForResource
     - ApplyGuardrail
+    - ArchiveAnthropicAgent
+    - ArchiveAnthropicMemoryStore
+    - ArchiveAnthropicSession
+    - ArchiveAnthropicSessionThread
     - ArchiveProject
     - AssociateAgentCollaborator
     - AssociateAgentKnowledgeBase
@@ -10830,6 +10845,12 @@ serviceMap:
     - CreateAgent
     - CreateAgentActionGroup
     - CreateAgentAlias
+    - CreateAnthropicAgent
+    - CreateAnthropicMemory
+    - CreateAnthropicMemoryStore
+    - CreateAnthropicSession
+    - CreateAnthropicSessionAttachment
+    - CreateAnthropicSessionConnection
     - CreateAutomatedReasoningPolicy
     - CreateAutomatedReasoningPolicyTestCase
     - CreateAutomatedReasoningPolicyVersion
@@ -10865,12 +10886,16 @@ serviceMap:
     - CreateRetrievalInstruction
     - CreateRetrievalInstructionVersion
     - CreateSession
+    - CreateSmartRouter
     - DeleteAccountDataRetentionStorage
     - DeleteAgent
     - DeleteAgentActionGroup
     - DeleteAgentAlias
     - DeleteAgentMemory
     - DeleteAgentVersion
+    - DeleteAnthropicMemory
+    - DeleteAnthropicMemoryStore
+    - DeleteAnthropicSession
     - DeleteAutomatedReasoningPolicy
     - DeleteAutomatedReasoningPolicyBuildWorkflow
     - DeleteAutomatedReasoningPolicyTestCase
@@ -10902,6 +10927,7 @@ serviceMap:
     - DeleteResourcePolicy
     - DeleteRetrievalInstruction
     - DeleteSession
+    - DeleteSmartRouter
     - DeregisterMarketplaceModelEndpoint
     - DetectGeneratedContent
     - DisassociateAgentCollaborator
@@ -10919,6 +10945,20 @@ serviceMap:
     - GetAgentKnowledgeBase
     - GetAgentMemory
     - GetAgentVersion
+    - GetAnthropicAgent
+    - GetAnthropicEncryptionConfiguration
+    - GetAnthropicMemories
+    - GetAnthropicMemory
+    - GetAnthropicMemoryStore
+    - GetAnthropicMemoryVersion
+    - GetAnthropicMemoryVersions
+    - GetAnthropicSession
+    - GetAnthropicSessionEvents
+    - GetAnthropicSessionEventsWithResponseStream
+    - GetAnthropicSessionThread
+    - GetAnthropicSessionThreadEvents
+    - GetAnthropicSessionThreadEventsWithResponseStream
+    - GetAnthropicSessionThreads
     - GetAsyncInvoke
     - GetAutomatedReasoningPolicy
     - GetAutomatedReasoningPolicyAnnotations
@@ -10973,6 +11013,7 @@ serviceMap:
     - GetResourcePolicy
     - GetRetrievalInstruction
     - GetSession
+    - GetSmartRouter
     - GetTrustedAccessProgram
     - GetTrustedAccessProgramAccountEnrollment
     - GetTrustedAccessProgramOrganizationEnrollment
@@ -11000,6 +11041,10 @@ serviceMap:
     - ListAgentKnowledgeBases
     - ListAgentVersions
     - ListAgents
+    - ListAnthropicAgentVersions
+    - ListAnthropicAgents
+    - ListAnthropicMemoryStores
+    - ListAnthropicSessions
     - ListAsyncInvokes
     - ListAutomatedReasoningPolicies
     - ListAutomatedReasoningPolicyBuildWorkflows
@@ -11043,6 +11088,7 @@ serviceMap:
     - ListRetrievalInstructionVersions
     - ListRetrievalInstructions
     - ListSessions
+    - ListSmartRouters
     - ListTagsForResource
     - ListTrustedAccessPrograms
     - OptimizePrompt
@@ -11050,6 +11096,7 @@ serviceMap:
     - PrepareFlow
     - PutAccountDataRetention
     - PutAccountDataRetentionStorage
+    - PutAnthropicEncryptionConfiguration
     - PutEnforcedGuardrailConfiguration
     - PutFoundationModelEntitlement
     - PutInvocationStep
@@ -11061,11 +11108,15 @@ serviceMap:
     - PutTrustedAccessProgramOrganizationEnrollment
     - PutTrustedAccessProgramProjectEnrollment
     - PutUseCaseForModelAccess
+    - RedactAnthropicMemoryVersion
     - RegisterMarketplaceModelEndpoint
     - RenderPrompt
     - Rerank
     - Retrieve
     - RetrieveAndGenerate
+    - SelectModel
+    - SendAnthropicSessionEvents
+    - SendKnowledgeBaseEntities
     - StartAutomatedReasoningPolicyBuildWorkflow
     - StartAutomatedReasoningPolicyTestWorkflow
     - StartFlowExecution
@@ -11086,6 +11137,10 @@ serviceMap:
     - UpdateAgentAlias
     - UpdateAgentCollaborator
     - UpdateAgentKnowledgeBase
+    - UpdateAnthropicAgent
+    - UpdateAnthropicMemory
+    - UpdateAnthropicMemoryStore
+    - UpdateAnthropicSession
     - UpdateAutomatedReasoningPolicy
     - UpdateAutomatedReasoningPolicyAnnotations
     - UpdateAutomatedReasoningPolicyTestCase
@@ -11104,6 +11159,7 @@ serviceMap:
     - UpdateProvisionedModelThroughput
     - UpdateRetrievalInstruction
     - UpdateSession
+    - UpdateSmartRouter
     - ValidateFlowDefinition
     ARNFormat: arn:aws:bedrock:${Region}:${Account}:${ResourceType}/${ResourceId}
     ARNRegex: "^arn:aws:bedrock:.*:.*:.+"
@@ -11111,6 +11167,13 @@ serviceMap:
     - aws:RequestTag/${TagKey}
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
+    - bedrock:AnthropicAgentsCreatorRoleArn
+    - bedrock:AnthropicAgentsOverrideMcpServers
+    - bedrock:AnthropicAgentsOverrideModel
+    - bedrock:AnthropicAgentsOverrideSkills
+    - bedrock:AnthropicAgentsOverrideSystem
+    - bedrock:AnthropicAgentsOverrideTools
+    - bedrock:AnthropicMemoryStoreAccess
     - bedrock:BearerTokenType
     - bedrock:DataRetentionMode
     - bedrock:GuardrailIdentifier
@@ -11121,6 +11184,7 @@ serviceMap:
     - bedrock:PromptRouterArn
     - bedrock:Provider
     - bedrock:ServiceTier
+    - bedrock:SmartRouterArn
     - bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn
     - bedrock:TrustedAccessProgramOptIn
     HasResource: true
@@ -13154,6 +13218,7 @@ serviceMap:
     - NotifyReplicationServerAuthenticationForDrs
     - NotifyVolumeEventForDrs
     - PutLaunchAction
+    - RebindSourceServer
     - ReorderRecoveryPlanSteps
     - RetryDataReplication
     - RetryRecoveryPlanExecutionStep
@@ -17643,6 +17708,7 @@ serviceMap:
     StringPrefix: lakeformation
     Actions:
     - AddLFTagsToResource
+    - AnalyzeAccess
     - AttachRLSPolicy
     - BatchGrantPermissions
     - BatchRevokePermissions
@@ -17679,6 +17745,7 @@ serviceMap:
     - GetRLSPolicy
     - GetResourceLFTags
     - GetTableObjects
+    - GetTemporaryGlueFunctionCredentials
     - GetTemporaryGluePartitionCredentials
     - GetTemporaryGlueTableCredentials
     - GetWorkUnitResults
@@ -18065,12 +18132,15 @@ serviceMap:
     - DecodeAuthorizationMessage
     - GetAccessKeyInfo
     - GetCallerIdentity
+    - GetCertificate
     - GetDelegatedAccessToken
     - GetFederationToken
     - GetScopedCredentials
     - GetServiceBearerToken
     - GetSessionToken
+    - GetTrustBundles
     - GetWebIdentityToken
+    - IssueWorkloadIdentityContext
     - SetContext
     - SetSourceIdentity
     - SetWebIdentityTokenScope
@@ -18179,6 +18249,7 @@ serviceMap:
     - sts:SourceIdentity
     - sts:SubjectMode
     - sts:TaskPolicyArn
+    - sts:TokenType
     - sts:TransitiveTagKeys
     - token.actions.${Domain}.ghe.com:actor
     - token.actions.${Domain}.ghe.com:actor_id
@@ -19075,6 +19146,7 @@ serviceMap:
     - AddRoleToInstanceProfile
     - AddUserToGroup
     - AssociateDelegationRequest
+    - AssociateWorkloadIdentityTemplate
     - AttachGroupPolicy
     - AttachRolePolicy
     - AttachUserPolicy
@@ -19094,6 +19166,9 @@ serviceMap:
     - CreateServiceSpecificCredential
     - CreateUser
     - CreateVirtualMFADevice
+    - CreateWorkloadIdentityProvider
+    - CreateWorkloadIdentityProviderOutboundSigner
+    - CreateWorkloadIdentityTemplate
     - DeactivateMFADevice
     - DeleteAccessKey
     - DeleteAccountAlias
@@ -19119,16 +19194,26 @@ serviceMap:
     - DeleteUserPermissionsBoundary
     - DeleteUserPolicy
     - DeleteVirtualMFADevice
+    - DeleteWorkloadIdentityProvider
+    - DeleteWorkloadIdentityProviderOutboundSigner
+    - DeleteWorkloadIdentityProviderResourcePolicy
+    - DeleteWorkloadIdentityTemplate
+    - DeleteWorkloadIdentityTemplateAttestationPolicy
     - DetachGroupPolicy
     - DetachRolePolicy
     - DetachUserPolicy
+    - DisableOrganizationLevelResources
     - DisableOrganizationsRootCredentialsManagement
     - DisableOrganizationsRootSessions
     - DisableOutboundWebIdentityFederation
+    - DisableWorkloadIdentityProviderOutboundSigner
+    - DisassociateWorkloadIdentityTemplate
     - EnableMFADevice
+    - EnableOrganizationLevelResources
     - EnableOrganizationsRootCredentialsManagement
     - EnableOrganizationsRootSessions
     - EnableOutboundWebIdentityFederation
+    - EnableWorkloadIdentityProviderOutboundSigner
     - GenerateCredentialReport
     - GenerateOrganizationsAccessReport
     - GenerateServiceLastAccessedDetails
@@ -19168,6 +19253,11 @@ serviceMap:
     - GetServiceLinkedRoleDeletionStatus
     - GetUser
     - GetUserPolicy
+    - GetWorkloadIdentityProvider
+    - GetWorkloadIdentityProviderDeletionStatus
+    - GetWorkloadIdentityProviderResourcePolicy
+    - GetWorkloadIdentityTemplate
+    - GetWorkloadIdentityTemplateAttestationPolicy
     - ListAccessKeys
     - ListAccountAliases
     - ListAttachedGroupPolicies
@@ -19206,13 +19296,21 @@ serviceMap:
     - ListUserTags
     - ListUsers
     - ListVirtualMFADevices
+    - ListWorkloadIdentityProviderOutboundSigners
+    - ListWorkloadIdentityProviderTags
+    - ListWorkloadIdentityProviders
+    - ListWorkloadIdentityTemplateTags
+    - ListWorkloadIdentityTemplates
     - PassRole
+    - PassWorkloadIdentityTemplate
     - PutAccountProperties
     - PutGroupPolicy
     - PutRolePermissionsBoundary
     - PutRolePolicy
     - PutUserPermissionsBoundary
     - PutUserPolicy
+    - PutWorkloadIdentityProviderResourcePolicy
+    - PutWorkloadIdentityTemplateAttestationPolicy
     - RejectDelegationRequest
     - RemoveClientIDFromOpenIDConnectProvider
     - RemoveRoleFromInstanceProfile
@@ -19233,6 +19331,8 @@ serviceMap:
     - TagSAMLProvider
     - TagServerCertificate
     - TagUser
+    - TagWorkloadIdentityProvider
+    - TagWorkloadIdentityTemplate
     - UntagInstanceProfile
     - UntagMFADevice
     - UntagOpenIDConnectProvider
@@ -19241,6 +19341,8 @@ serviceMap:
     - UntagSAMLProvider
     - UntagServerCertificate
     - UntagUser
+    - UntagWorkloadIdentityProvider
+    - UntagWorkloadIdentityTemplate
     - UpdateAccessKey
     - UpdateAccountEmailAddress
     - UpdateAccountName
@@ -19259,6 +19361,7 @@ serviceMap:
     - UpdateServiceSpecificCredential
     - UpdateSigningCertificate
     - UpdateUser
+    - UpdateWorkloadIdentityProviderOutboundSigner
     - UploadCloudFrontPublicKey
     - UploadSSHPublicKey
     - UploadServerCertificate
@@ -19272,6 +19375,7 @@ serviceMap:
     - iam:AWSServiceName
     - iam:AccountPropertyNamespaces
     - iam:AssociatedResourceArn
+    - iam:CertificateAuthorityAccount
     - iam:DelegationDuration
     - iam:DelegationRequestOwner
     - iam:EnableIdentityCenterAssociation
@@ -19287,6 +19391,7 @@ serviceMap:
     - iam:RegisterSecurityKey
     - iam:RequestIdentityCenterInstanceArn
     - iam:RequestIdentityProviderIssuers
+    - iam:RequestSigninSessionDuration
     - iam:ResourceIdentityCenterInstanceArn
     - iam:ResourceIdentityProviderIssuers
     - iam:ResourceTag/${TagKey}
@@ -19294,6 +19399,11 @@ serviceMap:
     - iam:ServiceSpecificCredentialAgeDays
     - iam:ServiceSpecificCredentialServiceName
     - iam:TemplateArn
+    - iam:WorkloadIdentityPathPattern
+    - iam:WorkloadIdentityPathPrefix
+    - iam:WorkloadIdentityProviderDomain
+    - iam:WorkloadIdentityProviderScope
+    - iam:WorkloadIdentityResourceScope
     HasResource: true
   Amazon WorkMail:
     StringPrefix: workmail
@@ -21617,9 +21727,12 @@ serviceMap:
     StringPrefix: acm-pca
     Actions:
     - CreateCertificateAuthority
+    - CreateCertificateAuthorityAssociation
     - CreateCertificateAuthorityAuditReport
+    - CreateCertificateAuthorityReplica
     - CreatePermission
     - DeleteCertificateAuthority
+    - DeleteCertificateAuthorityAssociation
     - DeletePermission
     - DeletePolicy
     - DescribeCertificateAuthority
@@ -21631,6 +21744,8 @@ serviceMap:
     - ImportCertificateAuthorityCertificate
     - IssueCertificate
     - ListCertificateAuthorities
+    - ListCertificateAuthorityAssociations
+    - ListCertificateAuthorityReplicas
     - ListPermissions
     - ListTags
     - PutPolicy
@@ -21642,7 +21757,42 @@ serviceMap:
     ARNFormat: arn:aws:acm-pca:${Region}:${Account}:${ARNType}/${ResourceId}
     ARNRegex: "^arn:aws:acm-pca:.+:[0-9]+:.+"
     conditionKeys:
+    - acm-pca:ReplicaRegion
     - acm-pca:TemplateArn
+    - acm-pca:x509Ext/BasicConstraints/CA
+    - acm-pca:x509Ext/BasicConstraints/critical
+    - acm-pca:x509Ext/BasicConstraints/pathLen
+    - acm-pca:x509Ext/BasicConstraints/present
+    - acm-pca:x509Ext/ExtendedKeyUsage
+    - acm-pca:x509Ext/ExtendedKeyUsage/count
+    - acm-pca:x509Ext/ExtendedKeyUsage/critical
+    - acm-pca:x509Ext/ExtendedKeyUsage/present
+    - acm-pca:x509Ext/KeyUsage
+    - acm-pca:x509Ext/KeyUsage/critical
+    - acm-pca:x509Ext/KeyUsage/present
+    - acm-pca:x509Key/algorithm
+    - acm-pca:x509Key/curve
+    - acm-pca:x509Key/namedCurve
+    - acm-pca:x509Key/size
+    - acm-pca:x509SAN/DNS
+    - acm-pca:x509SAN/IP
+    - acm-pca:x509SAN/Name/CN
+    - acm-pca:x509SAN/OtherName/${OID}
+    - acm-pca:x509SAN/RFC822
+    - acm-pca:x509SAN/URI
+    - acm-pca:x509SAN/count
+    - acm-pca:x509SAN/critical
+    - acm-pca:x509SAN/present
+    - acm-pca:x509Signature/algorithm
+    - acm-pca:x509Subject/C
+    - acm-pca:x509Subject/CN
+    - acm-pca:x509Subject/O
+    - acm-pca:x509Subject/OU
+    - acm-pca:x509Subject/empty
+    - acm-pca:x509Validity/durationDays
+    - acm-pca:x509Validity/durationHours
+    - acm-pca:x509Validity/notAfter
+    - acm-pca:x509Validity/notBefore
     - aws:RequestTag/${TagKey}
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
@@ -27116,15 +27266,18 @@ serviceMap:
     - CreateEndpointAccess
     - CreateNamespace
     - CreateReservation
+    - CreateRoleAssociation
     - CreateScheduledAction
     - CreateSnapshot
     - CreateSnapshotCopyConfiguration
     - CreateUsageLimit
     - CreateWorkgroup
+    - DbConnect
     - DeleteCustomDomainAssociation
     - DeleteEndpointAccess
     - DeleteNamespace
     - DeleteResourcePolicy
+    - DeleteRoleAssociation
     - DeleteScheduledAction
     - DeleteSnapshot
     - DeleteSnapshotCopyConfiguration
@@ -27134,6 +27287,7 @@ serviceMap:
     - GetCredentials
     - GetCustomDomainAssociation
     - GetEndpointAccess
+    - GetExpressConfiguration
     - GetIdentityCenterAuthToken
     - GetManagedWorkgroup
     - GetNamespace
@@ -27155,6 +27309,7 @@ serviceMap:
     - ListRecoveryPoints
     - ListReservationOfferings
     - ListReservations
+    - ListRoleAssociations
     - ListScheduledActions
     - ListSnapshotCopyConfigurations
     - ListSnapshots
@@ -27173,6 +27328,7 @@ serviceMap:
     - UpdateAutonomicsDenylist
     - UpdateCustomDomainAssociation
     - UpdateEndpointAccess
+    - UpdateExpressConfiguration
     - UpdateLakehouseConfiguration
     - UpdateNamespace
     - UpdateScheduledAction
@@ -27190,6 +27346,7 @@ serviceMap:
     - redshift-serverless:managedWorkgroupName
     - redshift-serverless:namespaceId
     - redshift-serverless:recoveryPointId
+    - redshift-serverless:roleType
     - redshift-serverless:snapshotId
     - redshift-serverless:tableRestoreRequestId
     - redshift-serverless:workgroupId
@@ -28582,6 +28739,7 @@ serviceMap:
     - ProcessPayment
     - PutResourcePolicy
     - PutSystemLogEvents
+    - QuarantineAgentRuntime
     - ResetTokenVaultKeyMaterial
     - RetrieveMemoryRecords
     - RotatePaymentConnectorCredentials
@@ -28602,6 +28760,7 @@ serviceMap:
     - SubmitRegistryRecordForApproval
     - SynchronizeGatewayTargets
     - TagResource
+    - UnquarantineAgentRuntime
     - UntagResource
     - UpdateABTest
     - UpdateAgentInsight
