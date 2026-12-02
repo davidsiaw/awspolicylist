@@ -3393,7 +3393,7 @@ serviceMap:
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
     HasResource: true
-  AWS FinOps Agent:
+  AWS Ops Agent for FinOps:
     StringPrefix: finops-agent
     Actions:
     - AcceptAgentRequest
@@ -3986,9 +3986,11 @@ serviceMap:
   Amazon RDS:
     StringPrefix: rds
     Actions:
+    - AddDBClusterToDBClusterGroup
     - AddRoleToDBCluster
     - AddRoleToDBInstance
     - AddSourceIdentifierToSubscription
+    - AddTagsToDataGroup
     - AddTagsToResource
     - ApplyPendingMaintenanceAction
     - AuthorizeDBSecurityGroupIngress
@@ -4002,10 +4004,14 @@ serviceMap:
     - CopyDBSnapshot
     - CopyOptionGroup
     - CreateBlueGreenDeployment
+    - CreateBranch
     - CreateCustomDBEngineVersion
     - CreateDBCapacityReservation
     - CreateDBCluster
     - CreateDBClusterEndpoint
+    - CreateDBClusterGroup
+    - CreateDBClusterGroupAutomatedBackup
+    - CreateDBClusterGroupSnapshot
     - CreateDBClusterParameterGroup
     - CreateDBClusterSnapshot
     - CreateDBInstance
@@ -4017,6 +4023,7 @@ serviceMap:
     - CreateDBShardGroup
     - CreateDBSnapshot
     - CreateDBSubnetGroup
+    - CreateDataGroup
     - CreateEventSubscription
     - CreateGlobalCluster
     - CreateIntegration
@@ -4024,10 +4031,14 @@ serviceMap:
     - CreateTenantDatabase
     - CrossRegionCommunication
     - DeleteBlueGreenDeployment
+    - DeleteBranch
     - DeleteCustomDBEngineVersion
     - DeleteDBCluster
     - DeleteDBClusterAutomatedBackup
     - DeleteDBClusterEndpoint
+    - DeleteDBClusterGroup
+    - DeleteDBClusterGroupAutomatedBackup
+    - DeleteDBClusterGroupSnapshot
     - DeleteDBClusterParameterGroup
     - DeleteDBClusterSnapshot
     - DeleteDBInstance
@@ -4039,6 +4050,7 @@ serviceMap:
     - DeleteDBShardGroup
     - DeleteDBSnapshot
     - DeleteDBSubnetGroup
+    - DeleteDataGroup
     - DeleteEventSubscription
     - DeleteGlobalCluster
     - DeleteIntegration
@@ -4047,14 +4059,20 @@ serviceMap:
     - DeregisterDBProxyTargets
     - DescribeAccountAttributes
     - DescribeBlueGreenDeployments
+    - DescribeBranches
     - DescribeCertificates
     - DescribeDBCapacityReservations
     - DescribeDBClusterAutomatedBackups
     - DescribeDBClusterBacktracks
     - DescribeDBClusterEndpoints
+    - DescribeDBClusterGroupAutomatedBackupMembers
+    - DescribeDBClusterGroupAutomatedBackups
+    - DescribeDBClusterGroupSnapshots
+    - DescribeDBClusterGroups
     - DescribeDBClusterParameterGroups
     - DescribeDBClusterParameters
     - DescribeDBClusterSnapshotAttributes
+    - DescribeDBClusterSnapshotDataGroups
     - DescribeDBClusterSnapshots
     - DescribeDBClusters
     - DescribeDBEngineVersions
@@ -4075,6 +4093,8 @@ serviceMap:
     - DescribeDBSnapshotTenantDatabases
     - DescribeDBSnapshots
     - DescribeDBSubnetGroups
+    - DescribeDataGroupRestoreWindows
+    - DescribeDataGroups
     - DescribeEngineDefaultClusterParameters
     - DescribeEngineDefaultParameters
     - DescribeEventCategories
@@ -4113,6 +4133,7 @@ serviceMap:
     - ModifyDBCapacityReservation
     - ModifyDBCluster
     - ModifyDBClusterEndpoint
+    - ModifyDBClusterGroup
     - ModifyDBClusterParameterGroup
     - ModifyDBClusterSnapshotAttribute
     - ModifyDBInstance
@@ -4125,12 +4146,14 @@ serviceMap:
     - ModifyDBSnapshot
     - ModifyDBSnapshotAttribute
     - ModifyDBSubnetGroup
+    - ModifyDataGroup
     - ModifyEventSubscription
     - ModifyGlobalCluster
     - ModifyIntegration
     - ModifyOptionGroup
     - ModifyRecommendation
     - ModifyTenantDatabase
+    - MoveDataGroup
     - PromoteReadReplica
     - PromoteReadReplicaDBCluster
     - PurchaseReservedDBInstancesOffering
@@ -4138,19 +4161,24 @@ serviceMap:
     - RebootDBInstance
     - RebootDBShardGroup
     - RegisterDBProxyTargets
+    - RemoveDBClusterFromDBClusterGroup
     - RemoveFromGlobalCluster
     - RemoveRoleFromDBCluster
     - RemoveRoleFromDBInstance
     - RemoveSourceIdentifierFromSubscription
+    - RemoveTagsFromDataGroup
     - RemoveTagsFromResource
     - ResetDBClusterParameterGroup
     - ResetDBParameterGroup
     - RestoreDBClusterFromS3
     - RestoreDBClusterFromSnapshot
+    - RestoreDBClusterGroupFromSnapshot
+    - RestoreDBClusterGroupToPointInTime
     - RestoreDBClusterToPointInTime
     - RestoreDBInstanceFromDBSnapshot
     - RestoreDBInstanceFromS3
     - RestoreDBInstanceToPointInTime
+    - ResyncIntegration
     - RevokeDBSecurityGroupIngress
     - StartActivityStream
     - StartDBCluster
@@ -4170,12 +4198,15 @@ serviceMap:
     - aws:RequestTag/${TagKey}
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
+    - rds:BackupRetentionPeriod
     - rds:BackupTarget
     - rds:CopyOptionGroup
     - rds:DatabaseClass
     - rds:DatabaseEngine
     - rds:DatabaseName
+    - rds:DeletionProtection
     - rds:EndpointType
+    - rds:EngineVersion
     - rds:ManageMasterUserPassword
     - rds:MultiAz
     - rds:Piops
@@ -9173,6 +9204,83 @@ serviceMap:
     ARNFormat: arn:aws:geo-maps:${Region}::provider/default
     ARNRegex: "^arn:aws:geo-maps:.+"
     HasResource: true
+  AWS Context:
+    StringPrefix: context
+    Actions:
+    - AcceptCurationProposal
+    - AgenticRetrieve
+    - AgenticRetrieveStream
+    - AllowVendedLogDeliveryForResource
+    - AssociateCurationPolicy
+    - CancelOntologyInduction
+    - CancelTask
+    - CreateAgentContext
+    - CreateChangeSet
+    - CreateConnection
+    - CreateCurationPolicy
+    - CreateCurationPolicyVersion
+    - CreateOntology
+    - DeleteAgentContext
+    - DeleteConnection
+    - DeleteCurationPolicy
+    - DeleteEvaluation
+    - DeleteOntology
+    - DeleteOntologyInduction
+    - DeleteResourcePolicy
+    - DisassociateCurationPolicy
+    - ExecuteSql
+    - GetAgentContext
+    - GetAgentContextData
+    - GetAgentContextGraph
+    - GetAgentContextStatistics
+    - GetAgentContextTraceStatistics
+    - GetChangeSet
+    - GetConnection
+    - GetCurationPolicy
+    - GetCurationProposal
+    - GetEvaluation
+    - GetOntology
+    - GetOntologyInduction
+    - GetResourcePolicy
+    - GetSampleAgentContextJob
+    - GetTask
+    - IngestAgentContext
+    - ListAgentContexts
+    - ListChangeSetOperations
+    - ListChangeSets
+    - ListConnections
+    - ListCurationPolicies
+    - ListCurationProposals
+    - ListEvaluations
+    - ListOntologies
+    - ListOntologyInductions
+    - ListTagsForResource
+    - ListTasks
+    - PassConnection
+    - PutResourcePolicy
+    - PutTrace
+    - RejectCurationProposal
+    - SearchAgentContext
+    - StartEvaluation
+    - StartOntologyInduction
+    - StartSampleAgentContextJob
+    - StartTask
+    - TagResource
+    - TraverseAgentContext
+    - UntagResource
+    - UpdateAgentContext
+    - UpdateChangeSet
+    - UpdateConnection
+    - UpdateCurationPolicy
+    - UpdateOntology
+    ARNFormat: arn:aws:context:${Region}:${Account}:${ResourceType}/${ResourcePath}
+    ARNRegex: "^arn:aws:context:.+"
+    conditionKeys:
+    - aws:RequestTag/${TagKey}
+    - aws:ResourceTag/${TagKey}
+    - aws:TagKeys
+    - context:SourceArn
+    HasResource: true
   AWS Elemental MediaPackage VOD:
     StringPrefix: mediapackage-vod
     Actions:
@@ -11619,9 +11727,14 @@ serviceMap:
     - CreateCollector
     - CreateEnvironment
     - CreateIntegration
+    - CreatePackageDecision
+    - CreateSupplyChainPolicy
+    - CreateSupplyChainPolicyException
     - DeleteCollector
     - DeleteEnvironment
     - DeleteIntegration
+    - DeleteSupplyChainPolicy
+    - DeleteSupplyChainPolicyException
     - DisassociateCollector
     - GetCodeFinding
     - GetCodeIssue
@@ -11631,7 +11744,12 @@ serviceMap:
     - GetCollectorDataAccessAuthorization
     - GetEnvironment
     - GetIntegration
+    - GetPackageDecision
     - GetResourcePolicy
+    - GetSupplyChainManagedPolicy
+    - GetSupplyChainPolicy
+    - GetSupplyChainPolicyException
+    - GetVulnerability
     - ListAssociatedCollectors
     - ListAssociatedEnvironments
     - ListCodeFindings
@@ -11639,16 +11757,28 @@ serviceMap:
     - ListCodeIssues
     - ListCodeScans
     - ListCollectors
+    - ListDecisionEvidence
     - ListEnvironments
     - ListIntegrations
+    - ListPackageDecisions
+    - ListSupplyChainPolicies
+    - ListSupplyChainPolicyExceptions
+    - ListTagsForResource
     - PutResourcePolicy
     - StartIntegrationAuthorization
+    - TagResource
+    - UntagResource
     - UpdateCollector
     - UpdateEnvironment
     - UpdateIntegration
+    - UpdateSupplyChainPolicy
+    - UpdateSupplyChainPolicyException
     ARNFormat: arn:aws:continuum:${Region}:${Account}:${ResourceType}/${ResourceId}
     ARNRegex: "^arn:aws:continuum:.+"
     conditionKeys:
+    - aws:RequestTag/${TagKey}
+    - aws:ResourceTag/${TagKey}
+    - aws:TagKeys
     - continuum:CollectorArn
     - continuum:EnvironmentArn
     - continuum:RepositoryName
@@ -12994,7 +13124,6 @@ serviceMap:
     - signin:OAuthRedirectUri
     - signin:OAuthTokenType
     - signin:PrincipalArn
-    - signin:PutSignInDurationBlock
     HasResource: true
   Amazon CloudWatch Logs:
     StringPrefix: logs
@@ -18406,6 +18535,7 @@ serviceMap:
     - GetPreparedStatement
     - GetQueryExecution
     - GetQueryExecutions
+    - GetQueryResultStream
     - GetQueryResults
     - GetQueryResultsStream
     - GetQueryRuntimeStatistics
@@ -26720,6 +26850,18 @@ serviceMap:
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
     HasResource: true
+  AWS Greenlight:
+    StringPrefix: greenlight
+    Actions:
+    - AnalyzePolicies
+    - CheckAction
+    - SimulatePolicies
+    ARNFormat: arn:${Partition}:greenlight:${Region}:${Account}:${ResourceType}/${ResourcePath}
+    ARNRegex: "^arn:${Partition}:greenlight:.+"
+    conditionKeys:
+    - greenlight:SimulationEventSourceBucket
+    - greenlight:SimulationResultsBucket
+    HasResource: false
   Tag Editor:
     StringPrefix: resource-explorer
     Actions:
