@@ -26911,6 +26911,7 @@ serviceMap:
     - BatchDeleteAccessProfileAssignment
     - BatchDeleteAccessProfileEntitlement
     - BatchPutAccessProfileEntitlement
+    - CompleteUserAssociation
     - CreateAccessProfile
     - CreateAccessToken
     - CreateAgentSpace
@@ -26929,6 +26930,7 @@ serviceMap:
     - DeleteKnowledgeItem
     - DeletePrivateConnection
     - DeleteTrigger
+    - DeleteUserAssociation
     - DeregisterService
     - DescribePrivateConnection
     - DescribeServices
@@ -26956,7 +26958,10 @@ serviceMap:
     - GetRecommendation
     - GetService
     - GetTrigger
+    - GetUserAssociation
     - InitiateChatForCase
+    - InitiateServiceRegistration
+    - InitiateUserAssociation
     - ListAccessProfileAssignments
     - ListAccessProfileEntitlements
     - ListAccessProfiles
@@ -26985,6 +26990,7 @@ serviceMap:
     - ListServices
     - ListTagsForResource
     - ListTriggers
+    - ListUserAssociations
     - ListWebhooks
     - RegisterService
     - RevokeAccessToken
@@ -27010,6 +27016,7 @@ serviceMap:
     - UpdatePrivateConnectionCertificate
     - UpdateRecommendation
     - UpdateTrigger
+    - UpdateUserAssociation
     - ValidateAwsAssociations
     ARNFormat: arn:aws:aidevops:${Region}:${Account}:${ResourceType}/${ResourcePath}
     ARNRegex: "^arn:aws:aidevops:.+:.+:.+"
