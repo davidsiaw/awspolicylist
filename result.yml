@@ -992,6 +992,7 @@ serviceMap:
     - CreateCalculatedAttributeDefinition
     - CreateDomain
     - CreateDomainLayout
+    - CreateDomainReplicaDefinition
     - CreateEventStream
     - CreateEventTrigger
     - CreateIntegrationWorkflow
@@ -1030,6 +1031,7 @@ serviceMap:
     - GetDomain
     - GetDomainLayout
     - GetDomainObjectType
+    - GetDomainReplicaDefinition
     - GetEventStream
     - GetEventTrigger
     - GetIdentityResolutionJob
@@ -1063,6 +1065,7 @@ serviceMap:
     - ListDomainLayouts
     - ListDomainObjectTypes
     - ListDomainObjects
+    - ListDomainReplicaDefinitions
     - ListDomains
     - ListEventStreams
     - ListEventTriggers
@@ -1103,6 +1106,7 @@ serviceMap:
     - UpdateCalculatedAttributeDefinition
     - UpdateDomain
     - UpdateDomainLayout
+    - UpdateDomainReplicaDefinition
     - UpdateEventTrigger
     - UpdateProfile
     - UpdateRecommender
@@ -6662,19 +6666,30 @@ serviceMap:
     - AssociateFeed
     - CreateDictionary
     - CreateFeed
+    - CreateFunction
+    - CreateQuestionSet
+    - CreateQuestionSetVersion
     - CreateScheduleAction
     - DeleteDictionary
     - DeleteFeed
     - DeleteFeedPolicy
+    - DeleteFunction
+    - DeleteQuestionSet
+    - DeleteQuestionSetVersion
     - DeleteScheduleAction
     - DisassociateFeed
     - ExportDictionaryEntries
     - GetDictionary
     - GetFeed
     - GetFeedPolicy
+    - GetFunction
     - GetMetadata
+    - GetQuestionSet
     - ListDictionaries
     - ListFeeds
+    - ListFunctions
+    - ListQuestionSetVersions
+    - ListQuestionSets
     - ListScheduleActions
     - ListTagsForResource
     - PutFeedPolicy
@@ -6683,6 +6698,8 @@ serviceMap:
     - UntagResource
     - UpdateDictionary
     - UpdateFeed
+    - UpdateFunction
+    - UpdateQuestionSet
     ARNFormat: arn:aws:elemental-inference:${Region}:${Account}:${ResourceType}/${ResourcePath}
     ARNRegex: "^arn:aws:elemental-inference:.+:.+:.+"
     conditionKeys:
@@ -22746,6 +22763,7 @@ serviceMap:
     - GetReviewTemplateLensReview
     - GetWorkload
     - ImportLens
+    - ListAgentContextSuggestions
     - ListAgentContexts
     - ListAgentGoals
     - ListAgentOrganizationalReports
@@ -29429,10 +29447,13 @@ serviceMap:
   AWS Startups:
     StringPrefix: startups
     Actions:
+    - GetBenefitRedemption
     - GetSpendSummary
-    ARNFormat: arn:${Partition}:startups:${Region}:${Account}:${ResourceType}
-    ARNRegex: "^arn:${Partition}:startups:.+:.+:.+"
-    HasResource: false
+    - ListBenefitRedemptions
+    - StartBenefitRedemption
+    ARNFormat: arn:aws:startups:${Region}:${Account}:${ResourceType}/${ResourcePath}
+    ARNRegex: "^arn:aws:startups:.+:.+:.+"
+    HasResource: true
   AWS RoboMaker:
     StringPrefix: robomaker
     Actions:
