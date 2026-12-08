@@ -1493,12 +1493,6 @@ serviceMap:
     - RegisterUsage
     - ResolveCustomer
     HasResource: false
-  AWS Marketplace Procurement Systems Integration:
-    StringPrefix: aws-marketplace
-    Actions:
-    - DescribeProcurementSystemConfiguration
-    - PutProcurementSystemConfiguration
-    HasResource: false
   AWS Marketplace Private Marketplace:
     StringPrefix: aws-marketplace
     Actions:
@@ -1678,6 +1672,14 @@ serviceMap:
     - aws-marketplace:AgreementType
     - aws-marketplace:PartyType
     - aws-marketplace:ProductId
+    HasResource: false
+  AWS Marketplace Procurement System Integration:
+    StringPrefix: aws-marketplace
+    Actions:
+    - DescribeProcurementSystemConfiguration
+    - PreparePunchoutOrder
+    - PutProcurementSystemConfiguration
+    - ResolvePunchoutConnection
     HasResource: false
   AWS Network Manager Chat:
     StringPrefix: networkmanager-chat
@@ -13147,6 +13149,8 @@ serviceMap:
     Actions:
     - AssociateKmsKey
     - AssociateSourceToS3TableIntegration
+    - BatchDeleteAccountUsageLimit
+    - BatchPutAccountUsageLimit
     - CallWithBearerToken
     - CancelExportTask
     - CancelImportTask
@@ -13225,6 +13229,7 @@ serviceMap:
     - IntegrateWithDataset
     - IntegrateWithS3Table
     - Link
+    - ListAccountUsageLimits
     - ListAggregateLogGroupSummaries
     - ListAnomalies
     - ListEntitiesForLogGroup
@@ -14748,6 +14753,33 @@ serviceMap:
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
     - interconnect:RemoteAccount
+    HasResource: true
+  AWS Cloud Extensions:
+    StringPrefix: cloudextensions
+    Actions:
+    - CreateProfile
+    - CreateProfileEntry
+    - DeleteProfile
+    - DeleteProfileEntry
+    - GetExtension
+    - GetProfile
+    - GetProfileEntry
+    - ListExtensionVersions
+    - ListExtensions
+    - ListProfileEntries
+    - ListProfiles
+    - ListTagsForResource
+    - SyncState
+    - TagResource
+    - UntagResource
+    - UpdateProfile
+    - UpdateProfileEntry
+    ARNFormat: arn:aws:cloudextensions:${Region}:${Account}:${ResourceType}/${ResourceId}[/${SubResourceType}/${SubResourceId}]
+    ARNRegex: "^arn:aws:cloudextensions:.+"
+    conditionKeys:
+    - aws:RequestTag/${TagKey}
+    - aws:ResourceTag/${TagKey}
+    - aws:TagKeys
     HasResource: true
   AWS CodeArtifact:
     StringPrefix: codeartifact
@@ -18997,6 +19029,7 @@ serviceMap:
     - GetBenefit
     - GetBenefitAllocation
     - GetBenefitApplication
+    - GetBenefitQualification
     - GetBusinessPlan
     - GetBusinessPlanAttachment
     - GetBusinessPlanAttachmentImportTask
@@ -19496,6 +19529,7 @@ serviceMap:
     - UpdateAccountPasswordPolicy
     - UpdateAssumeRolePolicy
     - UpdateCloudFrontPublicKey
+    - UpdateDelegationRequest
     - UpdateGroup
     - UpdateLoginProfile
     - UpdateOpenIDConnectProvider
@@ -29380,6 +29414,7 @@ serviceMap:
     - DisassociateCertificate
     - GetJob
     - GetJobTemplate
+    - GetJobsQueryResults
     - GetPolicy
     - GetPreset
     - GetQueue
@@ -29392,6 +29427,7 @@ serviceMap:
     - Probe
     - PutPolicy
     - SearchJobs
+    - StartJobsQuery
     - TagResource
     - UntagResource
     - UpdateJobTemplate
@@ -29812,6 +29848,7 @@ serviceMap:
     - PutResourcePolicy
     - RegisterDelegatedAdministrator
     - RemoveAccountFromOrganization
+    - ResendOneTimePasscode
     - TagResource
     - TerminateResponsibilityTransfer
     - UntagResource
