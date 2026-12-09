@@ -1378,6 +1378,8 @@ serviceMap:
     - GetDependencyInsights
     - GetFailureModeFinding
     - GetPolicy
+    - GetResilienceScore
+    - GetScoringConfiguration
     - GetService
     - GetSystem
     - GetTest
@@ -1415,6 +1417,7 @@ serviceMap:
     - ListResources
     - ListServiceEvents
     - ListServiceFunctions
+    - ListServiceScoreEvents
     - ListServiceTopologyEdges
     - ListServices
     - ListSopRecommendations
@@ -1435,6 +1438,7 @@ serviceMap:
     - ListUserJourneys
     - PublishAppVersion
     - PutDraftAppVersionTemplate
+    - PutScoringConfiguration
     - PutTestSources
     - RejectResourceGroupingRecommendations
     - RemoveDraftAppVersionResourceMappings
@@ -2477,6 +2481,7 @@ serviceMap:
     - AssociateDefaultVocabulary
     - AssociateEmailAddressAlias
     - AssociateFlow
+    - AssociateHoursOfOperations
     - AssociateInstanceStorageConfig
     - AssociateLambdaFunction
     - AssociateLexBot
@@ -2622,6 +2627,7 @@ serviceMap:
     - DisassociateCustomerProfilesDomain
     - DisassociateEmailAddressAlias
     - DisassociateFlow
+    - DisassociateHoursOfOperations
     - DisassociateInstanceStorageConfig
     - DisassociateLambdaFunction
     - DisassociateLexBot
@@ -2662,6 +2668,7 @@ serviceMap:
     - ListAttachedFilesConfigurations
     - ListAuthenticationProfiles
     - ListBots
+    - ListChildHoursOfOperations
     - ListContactEvaluations
     - ListContactFlowModuleAliases
     - ListContactFlowModuleVersions
@@ -8296,6 +8303,24 @@ serviceMap:
     ARNFormat: arn:${Partition}:backup-storage:${Region}:${Account}:${ResourceType}:${ResourceName}
     ARNRegex: "^^arn:aws:backup-storage:.+:.+:.+"
     HasResource: false
+  AWS Account Resolution Center:
+    StringPrefix: account-resolution-center
+    Actions:
+    - BatchUpdateResourceDecision
+    - CreateCase
+    - GetAction
+    - GetResourceDeletion
+    - GetResourceDiscovery
+    - ListActions
+    - ListAffectedResources
+    - ListCases
+    - ListDocuments
+    - ListResources
+    - StartAccountResolution
+    - StartResourceDeletion
+    - StartResourceDiscovery
+    - UpdateResolution
+    HasResource: false
   AWS Private CA Connector for Active Directory:
     StringPrefix: pca-connector-ad
     Actions:
@@ -8362,6 +8387,7 @@ serviceMap:
     - CreateProcurementPortalPreference
     - DeleteInvoiceUnit
     - DeleteProcurementPortalPreference
+    - GetEinvoiceDocument
     - GetInvoiceCorrection
     - GetInvoiceEmailDeliveryPreferences
     - GetInvoicePDF
@@ -10124,7 +10150,6 @@ serviceMap:
     - CreateDomainAccessGrantForOrganization
     - CreateDomainForOrganization
     - CreateExperiment
-    - CreateIngestionEndpoint
     - CreateIntegration
     - CreateLookup
     - CreateOmniAgentAsset
@@ -10149,7 +10174,6 @@ serviceMap:
     - DeleteDomainForOrganization
     - DeleteExperiment
     - DeleteExperimentRun
-    - DeleteIngestionEndpoint
     - DeleteInsightRules
     - DeleteIntegration
     - DeleteLookup
@@ -10190,7 +10214,6 @@ serviceMap:
     - GetDomainForOrganization
     - GetExperiment
     - GetExperimentRun
-    - GetIngestionEndpoint
     - GetInsightRuleReport
     - GetIntegration
     - GetIntelligenceConfiguration
@@ -10235,7 +10258,6 @@ serviceMap:
     - ListEntitiesForMetric
     - ListExperimentRuns
     - ListExperiments
-    - ListIngestionEndpoints
     - ListIntegrationTargets
     - ListIntegrations
     - ListLookups
@@ -10299,7 +10321,6 @@ serviceMap:
     - UpdateDomain
     - UpdateDomainForOrganization
     - UpdateExperiment
-    - UpdateIngestionEndpoint
     - UpdateIntegration
     - UpdateLookup
     - UpdateOTelEnrichment
@@ -11972,6 +11993,7 @@ serviceMap:
     - DescribeEvents
     - DescribeEventsForOrganization
     - DescribeHealthServiceStatusForOrganization
+    - DescribeServiceLifecycle
     - DescribeTagKeys
     - DescribeTagKeysForOrganization
     - DescribeTags
@@ -20994,6 +21016,7 @@ serviceMap:
     - UpdateNFSFileShare
     - UpdateSMBFileShare
     - UpdateSMBFileShareVisibility
+    - UpdateSMBLdapsSettings
     - UpdateSMBLocalGroups
     - UpdateSMBSecurityStrategy
     - UpdateSnapshotSchedule
@@ -22703,6 +22726,7 @@ serviceMap:
     - GetCaseEventConfiguration
     - GetDomain
     - GetLayout
+    - GetMergeCasesStatus
     - GetTemplate
     - ListCaseRules
     - ListCasesForContact
@@ -22716,6 +22740,7 @@ serviceMap:
     - SearchAllRelatedItems
     - SearchCases
     - SearchRelatedItems
+    - StartMergeCases
     - TagResource
     - UntagResource
     - UpdateCase
@@ -22731,7 +22756,9 @@ serviceMap:
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
     - cases:CreatedBy
+    - cases:IsBatchAction
     - cases:RelatedItemType
+    - cases:SearchTag/${TagKey}
     - connect:UserArn
     HasResource: true
   AWS Well-Architected Tool:
@@ -25369,6 +25396,7 @@ serviceMap:
     - AcceptTransitGatewayClientVpnAttachment
     - AcceptTransitGatewayMulticastDomainAssociations
     - AcceptTransitGatewayPeeringAttachment
+    - AcceptTransitGatewaySseConnectAttachment
     - AcceptTransitGatewayVpcAttachment
     - AcceptVpcEndpointConnections
     - AcceptVpcPeeringConnection
@@ -25520,6 +25548,7 @@ serviceMap:
     - CreateTransitGatewayMeteringPolicy
     - CreateTransitGatewayMeteringPolicyEntry
     - CreateTransitGatewayMulticastDomain
+    - CreateTransitGatewayNetworkFunctionAttachment
     - CreateTransitGatewayPeeringAttachment
     - CreateTransitGatewayPolicyTable
     - CreateTransitGatewayPolicyTableEntry
@@ -25622,6 +25651,7 @@ serviceMap:
     - DeleteTransitGatewayMeteringPolicy
     - DeleteTransitGatewayMeteringPolicyEntry
     - DeleteTransitGatewayMulticastDomain
+    - DeleteTransitGatewayNetworkFunctionAttachment
     - DeleteTransitGatewayPeeringAttachment
     - DeleteTransitGatewayPolicyTable
     - DeleteTransitGatewayPolicyTableEntry
@@ -25814,6 +25844,7 @@ serviceMap:
     - DescribeTransitGatewayConnects
     - DescribeTransitGatewayMeteringPolicies
     - DescribeTransitGatewayMulticastDomains
+    - DescribeTransitGatewayNetworkFunctionAttachments
     - DescribeTransitGatewayPeeringAttachments
     - DescribeTransitGatewayPolicyTables
     - DescribeTransitGatewayRouteTableAnnouncements
@@ -25930,6 +25961,7 @@ serviceMap:
     - ExportImage
     - ExportTransitGatewayRoutes
     - ExportVerifiedAccessInstanceClientConfiguration
+    - FailoverVolumes
     - GetActiveVpnTunnelStatus
     - GetAllowedImagesSettings
     - GetAssociatedEnclaveCertificateIamRoles
@@ -26084,6 +26116,7 @@ serviceMap:
     - ModifyTransitGateway
     - ModifyTransitGatewayAttachmentNatConfiguration
     - ModifyTransitGatewayMeteringPolicy
+    - ModifyTransitGatewayNetworkFunctionAttachment
     - ModifyTransitGatewayPolicyTableEntry
     - ModifyTransitGatewayPrefixListReference
     - ModifyTransitGatewayVpcAttachment
@@ -26136,6 +26169,7 @@ serviceMap:
     - RejectTransitGatewayClientVpnAttachment
     - RejectTransitGatewayMulticastDomainAssociations
     - RejectTransitGatewayPeeringAttachment
+    - RejectTransitGatewaySseConnectAttachment
     - RejectTransitGatewayVpcAttachment
     - RejectVpcEndpointConnections
     - RejectVpcPeeringConnection
