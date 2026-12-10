@@ -57,6 +57,7 @@ conditionOperators:
 - StringNotLikeIfExists
 conditionKeys:
 - aws:AssumedRoot
+- aws:BackgroundJobResource
 - aws:CalledVia
 - aws:CalledViaAWSMCP
 - aws:CalledViaFirst
@@ -67,9 +68,21 @@ conditionKeys:
 - aws:Ec2InstanceSourceVpc
 - aws:EpochTime
 - aws:FederatedProvider
+- aws:IdentityCenterInstanceArn
+- aws:IdentityStoreArn
 - aws:IsMcpServiceAction
 - aws:MultiFactorAuthAge
 - aws:MultiFactorAuthPresent
+- aws:OriginIdentity/FederatedProviderArn
+- aws:OriginIdentity/IdentityProviderAccount
+- aws:OriginIdentity/IdentityProviderOrgID
+- aws:OriginIdentity/InitialAWSSessionAge
+- aws:OriginIdentity/InitialAWSSessionIssueTime
+- aws:OriginIdentity/IssuedFor
+- aws:OriginIdentity/Issuer
+- aws:OriginIdentity/Subject
+- aws:OriginIdentity/SubjectType
+- aws:OriginIdentity/WorkloadIdentityTemplateArn
 - aws:PrincipalAccount
 - aws:PrincipalArn
 - aws:PrincipalIsAWSService
@@ -99,6 +112,7 @@ conditionKeys:
 - aws:SourceVpce
 - aws:TagKeys
 - aws:TokenIssueTime
+- aws:TransactionContext/IdentityProvider/${ContextKey}
 - aws:UserAgent
 - aws:ViaAWSMCPService
 - aws:ViaAWSService
@@ -107,6 +121,19 @@ conditionKeys:
 - aws:VpceAccount
 - aws:VpceOrgID
 - aws:VpceOrgPaths
+- aws:WorkloadAttestation/aws/bedrock-agentcore/GatewayId
+- aws:WorkloadAttestation/aws/bedrock-agentcore/GatewayName
+- aws:WorkloadAttestation/aws/bedrock-agentcore/RuntimeId
+- aws:WorkloadAttestation/aws/bedrock-agentcore/RuntimeName
+- aws:WorkloadAttestation/aws/bedrock-agentcore/RuntimeSessionId
+- aws:WorkloadAttestation/aws/bedrock-agentcore/RuntimeVersion
+- aws:WorkloadAttestation/aws/eks/ClusterArn
+- aws:WorkloadAttestation/aws/eks/ClusterName
+- aws:WorkloadAttestation/aws/eks/Namespace
+- aws:WorkloadAttestation/aws/eks/NodeName
+- aws:WorkloadAttestation/aws/eks/PodName
+- aws:WorkloadAttestation/aws/eks/PodUid
+- aws:WorkloadAttestation/aws/eks/ServiceAccount
 - aws:userid
 - aws:username
 serviceMap:
@@ -1544,6 +1571,7 @@ serviceMap:
     ARNFormat: arn:aws:aws-marketplace:${Region}:${Account}:${Catalog}/${ResourceType}/${ResourceId}
     ARNRegex: "^arn:aws:aws-marketplace:.+"
     conditionKeys:
+    - aws-marketplace:Catalog
     - aws-marketplace:Intent
     - aws-marketplace:VerificationType
     - aws:RequestTag/${TagKey}
@@ -9789,6 +9817,7 @@ serviceMap:
     - ListAutonomousDatabaseCharacterSets
     - ListAutonomousDatabaseClones
     - ListAutonomousDatabasePeers
+    - ListAutonomousDatabaseRefreshableClones
     - ListAutonomousDatabaseVersions
     - ListAutonomousDatabases
     - ListAutonomousVirtualMachines
@@ -9813,6 +9842,7 @@ serviceMap:
     - RestoreAutonomousDatabase
     - ShrinkAutonomousDatabase
     - StartAutonomousDatabase
+    - StartAutonomousDatabaseRefresh
     - StartDbNode
     - StopAutonomousDatabase
     - StopDbNode
@@ -11477,6 +11507,7 @@ serviceMap:
     - DeleteStack
     - DeleteStackInstances
     - DeleteStackSet
+    - DeleteTypePolicy
     - DeregisterType
     - DescribeAccountLimits
     - DescribeChangeSet
@@ -11509,6 +11540,7 @@ serviceMap:
     - GetStackPolicy
     - GetTemplate
     - GetTemplateSummary
+    - GetTypePolicy
     - ImportStacksToStackSet
     - ListAllHookResults
     - ListChangeSets
@@ -11533,6 +11565,7 @@ serviceMap:
     - ListTypeVersions
     - ListTypes
     - PublishType
+    - PutTypePolicy
     - RecordHandlerProgress
     - RegisterPublisher
     - RegisterType
@@ -11762,19 +11795,32 @@ serviceMap:
     StringPrefix: continuum
     Actions:
     - AssociateCollector
+    - BatchDeletePentests
+    - BatchGetPentestFindings
+    - BatchGetPentestJobContentMetadata
+    - BatchGetPentestJobTasks
+    - BatchGetPentestJobs
+    - BatchGetPentestLoginValidationRuns
+    - BatchGetPentestThreatModelRuns
+    - BatchGetPentestThreats
+    - BatchGetPentests
+    - BatchGetTargetDomains
     - CreateCodeFinding
     - CreateCodeScan
     - CreateCollector
     - CreateEnvironment
     - CreateIntegration
     - CreatePackageDecision
+    - CreatePentest
     - CreateSupplyChainPolicy
     - CreateSupplyChainPolicyException
+    - CreateTargetDomain
     - DeleteCollector
     - DeleteEnvironment
     - DeleteIntegration
     - DeleteSupplyChainPolicy
     - DeleteSupplyChainPolicyException
+    - DeleteTargetDomain
     - DisassociateCollector
     - GetCodeFinding
     - GetCodeIssue
@@ -11801,18 +11847,42 @@ serviceMap:
     - ListEnvironments
     - ListIntegrations
     - ListPackageDecisions
+    - ListPentestActorMessages
+    - ListPentestDiscoveredDomains
+    - ListPentestDiscoveredEndpoints
+    - ListPentestFindings
+    - ListPentestIntegratedResources
+    - ListPentestJobTasks
+    - ListPentestJobs
+    - ListPentestResourcesFromIntegration
+    - ListPentestThreatModelRuns
+    - ListPentestThreats
+    - ListPentests
     - ListSupplyChainPolicies
     - ListSupplyChainPolicyExceptions
     - ListTagsForResource
+    - ListTargetDomains
     - PutResourcePolicy
     - StartIntegrationAuthorization
+    - StartPentestCodeRemediation
+    - StartPentestJob
+    - StartPentestLoginValidationRun
+    - StartPentestThreatModelRun
+    - StopPentestJob
+    - StopPentestThreatModelRun
     - TagResource
     - UntagResource
     - UpdateCollector
     - UpdateEnvironment
     - UpdateIntegration
+    - UpdatePentest
+    - UpdatePentestDiscoveredDomains
+    - UpdatePentestFinding
+    - UpdatePentestIntegratedResources
     - UpdateSupplyChainPolicy
     - UpdateSupplyChainPolicyException
+    - UpdateTargetDomain
+    - VerifyTargetDomain
     ARNFormat: arn:aws:continuum:${Region}:${Account}:${ResourceType}/${ResourceId}
     ARNRegex: "^arn:aws:continuum:.+"
     conditionKeys:
@@ -13171,8 +13241,6 @@ serviceMap:
     Actions:
     - AssociateKmsKey
     - AssociateSourceToS3TableIntegration
-    - BatchDeleteAccountUsageLimit
-    - BatchPutAccountUsageLimit
     - CallWithBearerToken
     - CancelExportTask
     - CancelImportTask
@@ -13251,7 +13319,6 @@ serviceMap:
     - IntegrateWithDataset
     - IntegrateWithS3Table
     - Link
-    - ListAccountUsageLimits
     - ListAggregateLogGroupSummaries
     - ListAnomalies
     - ListEntitiesForLogGroup
@@ -13959,6 +14026,53 @@ serviceMap:
     - SnapToRoads
     ARNFormat: arn:aws:geo-routes:${Region}::provider/default
     ARNRegex: "^arn:aws:geo-routes:.+"
+    HasResource: true
+  AWS IAM CODA:
+    StringPrefix: coda
+    Actions:
+    - AcceptDelegation
+    - AcceptDelegationRenewal
+    - AssociateCapabilityGrant
+    - CancelDelegation
+    - CreateAccessGroup
+    - CreateCapability
+    - CreateDelegation
+    - CreateDelegationRenewal
+    - CreatePackage
+    - DeleteAccessGroup
+    - DeleteCapability
+    - DeletePackage
+    - DisassociateCapabilityGrant
+    - GetAccessGroup
+    - GetAccessGroupPolicy
+    - GetCapability
+    - GetCapabilityGrant
+    - GetDelegation
+    - GetLinkedAccount
+    - GetPackage
+    - GetSettings
+    - ListAccessGroups
+    - ListCapabilities
+    - ListCapabilityGrants
+    - ListDelegations
+    - ListLinkedAccounts
+    - ListPackages
+    - ListTagsForResource
+    - PutAccessGroupPolicy
+    - RejectDelegation
+    - RejectDelegationRenewal
+    - RevokeDelegation
+    - TagResource
+    - UntagResource
+    - UpdateAccessGroup
+    - UpdateLinkedAccount
+    - UpdateSettings
+    ARNFormat: arn:aws:coda::${Account}:${ResourceType}/${ResourceId}
+    ARNRegex: "^arn:aws:coda::.+"
+    conditionKeys:
+    - aws:RequestTag/${TagKey}
+    - aws:ResourceTag/${TagKey}
+    - aws:TagKeys
     HasResource: true
   Amazon S3 Vectors:
     StringPrefix: s3vectors
@@ -17771,6 +17885,7 @@ serviceMap:
     - UpdateSharedModel
     - UpdateSpace
     - UpdateTrainingJob
+    - UpdateTrainingPlan
     - UpdateTrial
     - UpdateTrialComponent
     - UpdateUserProfile
@@ -24864,6 +24979,19 @@ serviceMap:
     - aws:RequestTag/${TagKey}
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
+    HasResource: true
+  AWS IAM CODA Access:
+    StringPrefix: coda-access
+    Actions:
+    - IssueGrantContext
+    ARNFormat: arn:aws:coda::${Account}:${ResourceType}/${ResourceId}
+    ARNRegex: "^arn:aws:coda::.+"
+    conditionKeys:
+    - aws:ResourceTag/${TagKey}
+    - coda:CapabilityArn
+    - coda:DelegationArn
+    - coda:GrantType
+    - coda:LinkedAccountId
     HasResource: true
   AWS IoT TwinMaker:
     StringPrefix: iottwinmaker
