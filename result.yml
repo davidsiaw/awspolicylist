@@ -2907,6 +2907,7 @@ serviceMap:
     - connect:ContactAssociationId
     - connect:ContactInitiationMethod
     - connect:ExpressionValue
+    - connect:FileUseCaseType
     - connect:FlowType
     - connect:InstanceId
     - connect:ListRealtimeContactAnalysisSegmentsByOutputType
@@ -2914,6 +2915,7 @@ serviceMap:
     - connect:MonitorCapabilities
     - connect:PreferredUserArn
     - connect:PrimaryAttribute/${PrimaryAttribute}
+    - connect:ReferenceType
     - connect:SearchContactsByContactAnalysis
     - connect:SearchTag/${TagKey}
     - connect:StorageResourceType
@@ -6159,6 +6161,7 @@ serviceMap:
     - AuthorizeVpcEndpointAccess
     - CancelDomainConfigChange
     - CancelElasticsearchServiceSoftwareUpdate
+    - CancelIngestionJob
     - CancelServiceSoftwareUpdate
     - CompareDomainConfiguration
     - CreateApplication
@@ -6166,6 +6169,8 @@ serviceMap:
     - CreateElasticsearchDomain
     - CreateElasticsearchServiceRole
     - CreateIndex
+    - CreateIngestionJob
+    - CreateIngestionStream
     - CreateOutboundConnection
     - CreateOutboundCrossClusterSearchConnection
     - CreatePackage
@@ -6180,6 +6185,7 @@ serviceMap:
     - DeleteInboundConnection
     - DeleteInboundCrossClusterSearchConnection
     - DeleteIndex
+    - DeleteIngestionStream
     - DeleteOutboundConnection
     - DeleteOutboundCrossClusterSearchConnection
     - DeletePackage
@@ -6231,6 +6237,8 @@ serviceMap:
     - GetDirectQueryDataSource
     - GetDomainMaintenanceStatus
     - GetIndex
+    - GetIngestionJob
+    - GetIngestionStream
     - GetMigration
     - GetPackageVersionHistory
     - GetUpgradeHistory
@@ -6246,6 +6254,8 @@ serviceMap:
     - ListElasticsearchInstanceTypeDetails
     - ListElasticsearchInstanceTypes
     - ListElasticsearchVersions
+    - ListIngestionJobs
+    - ListIngestionStreams
     - ListInsights
     - ListInstanceTypeDetails
     - ListMigrations
@@ -14085,6 +14095,7 @@ serviceMap:
     - DeleteVectors
     - GetIndex
     - GetVectorBucket
+    - GetVectorBucketLogging
     - GetVectorBucketPolicy
     - GetVectors
     - ListIndexes
@@ -14092,6 +14103,7 @@ serviceMap:
     - ListVectorBuckets
     - ListVectors
     - PutVectorBucketDefaultIndexMode
+    - PutVectorBucketLogging
     - PutVectorBucketPolicy
     - PutVectors
     - QueryVectors
@@ -14981,6 +14993,8 @@ serviceMap:
   Amazon Neptune:
     StringPrefix: neptune-db
     Actions:
+    - CancelExportJob
+    - CancelIndexRebuild
     - CancelLoaderJob
     - CancelMLDataProcessingJob
     - CancelMLModelTrainingJob
@@ -14991,7 +15005,9 @@ serviceMap:
     - DeleteMLEndpoint
     - DeleteStatistics
     - GetEngineStatus
+    - GetExportJobStatus
     - GetGraphSummary
+    - GetIndexRebuildStatus
     - GetLoaderJobStatus
     - GetMLDataProcessingJobStatus
     - GetMLEndpointStatus
@@ -14999,7 +15015,10 @@ serviceMap:
     - GetMLModelTransformJobStatus
     - GetQueryStatus
     - GetStatisticsStatus
+    - GetStorageInfo
     - GetStreamRecords
+    - ListExportJobs
+    - ListIndexRebuilds
     - ListLoaderJobs
     - ListMLDataProcessingJobs
     - ListMLEndpoints
@@ -15008,6 +15027,8 @@ serviceMap:
     - ManageStatistics
     - ReadDataViaQuery
     - ResetDatabase
+    - StartExportJob
+    - StartIndexRebuild
     - StartLoaderJob
     - StartMLDataProcessingJob
     - StartMLModelTrainingJob
@@ -16063,6 +16084,7 @@ serviceMap:
     - CreateEventSourceMapping
     - CreateFunction
     - CreateFunctionUrlConfig
+    - CreateLayer
     - CreateMicrovmAuthToken
     - CreateMicrovmImage
     - CreateMicrovmShellAuthToken
@@ -16083,6 +16105,7 @@ serviceMap:
     - DeleteFunctionConcurrency
     - DeleteFunctionEventInvokeConfig
     - DeleteFunctionUrlConfig
+    - DeleteLayer
     - DeleteLayerVersion
     - DeleteMicrovmImage
     - DeleteMicrovmImageVersion
@@ -16113,6 +16136,7 @@ serviceMap:
     - GetFunctionRecursionConfig
     - GetFunctionScalingConfig
     - GetFunctionUrlConfig
+    - GetLayer
     - GetLayerVersion
     - GetLayerVersionPolicy
     - GetMicrovm
@@ -16200,6 +16224,7 @@ serviceMap:
     - UpdateFunctionConfiguration
     - UpdateFunctionEventInvokeConfig
     - UpdateFunctionUrlConfig
+    - UpdateLayer
     - UpdateMicrovmImage
     - UpdateMicrovmImageVersion
     - UpdateNetworkConnector
@@ -21764,6 +21789,7 @@ serviceMap:
     - AddPeerCluster
     - AllowVendedLogDeliveryForResource
     - CreateCluster
+    - CreateClusterFromSource
     - CreateStream
     - DbConnect
     - DbConnectAdmin
@@ -21791,6 +21817,7 @@ serviceMap:
     - TagResource
     - UntagResource
     - UpdateCluster
+    - UpdateClusterRecoveryConfiguration
     - UpdateStream
     ARNFormat: arn:aws:dsql:${Region}:${Account}:${ResourceType}/${ResourcePath}
     ARNRegex: "^arn:aws:dsql:.+:.+:.+"
