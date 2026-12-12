@@ -15546,6 +15546,7 @@ serviceMap:
     - SearchAssets
     - SearchTables
     - SendFeedback
+    - SendMetadata
     - SendRecipeAction
     - StartBlueprintRun
     - StartColumnStatisticsTaskRun
