@@ -1378,6 +1378,8 @@ serviceMap:
     - CreateServiceFunctionResources
     - CreateSystem
     - CreateTest
+    - CreateTestTemplate
+    - CreateTestTemplateVersion
     - CreateUserJourney
     - DeleteApp
     - DeleteAppAssessment
@@ -1395,6 +1397,7 @@ serviceMap:
     - DeleteSystem
     - DeleteTest
     - DeleteTestSources
+    - DeleteTestTemplate
     - DeleteUserJourney
     - DescribeApp
     - DescribeAppAssessment
@@ -1464,6 +1467,7 @@ serviceMap:
     - ListTestRunSources
     - ListTestRuns
     - ListTestSources
+    - ListTestTemplateVersions
     - ListTestTemplates
     - ListTests
     - ListUnsupportedAppVersionResources
@@ -1497,6 +1501,7 @@ serviceMap:
     - UpdateServiceFunction
     - UpdateSystem
     - UpdateTest
+    - UpdateTestTemplate
     - UpdateUserJourney
     ARNFormat: arn:aws:resiliencehub:${Region}:${Account}:${ResourceType}/${ResourceId}
     ARNRegex: "^arn:aws:resiliencehub:.+"
@@ -23100,6 +23105,65 @@ serviceMap:
     ARNFormat: arn:aws:<serviceName>:<region>:<account-id>:<resource-type>/<resource_name>
     ARNRegex: "^arn:aws:<serviceName>:.+:.+:.+"
     HasResource: false
+  AWS App Monetization:
+    StringPrefix: appmonetization
+    Actions:
+    - AllowVendedLogDeliveryForResource
+    - ArchiveMetric
+    - ArchivePlan
+    - CancelSubscription
+    - CreateApp
+    - CreateAppPaymentRegistration
+    - CreateBillingPortalSession
+    - CreateMetric
+    - CreateOneTimeCheckoutSession
+    - CreateOneTimePrice
+    - CreatePlan
+    - CreateSubscriptionCheckoutSession
+    - DeleteApp
+    - DeleteOneTimePrice
+    - DeleteThirdPartyCost
+    - GetApp
+    - GetAppInfraCostSummary
+    - GetAppPaymentRegistration
+    - GetAppRevenueSummary
+    - GetAppSubscriptionSummary
+    - GetAppUsageSummary
+    - GetEntitlementDecision
+    - GetMetric
+    - GetMetricUsage
+    - GetOneTimePrice
+    - GetPlan
+    - GetPlanRecommendation
+    - GetSubscription
+    - GetSubscriptionHistory
+    - GetThirdPartyCost
+    - ListApps
+    - ListMetrics
+    - ListOneTimePrices
+    - ListPlans
+    - ListSubscriptions
+    - ListTagsForResource
+    - ListThirdPartyCosts
+    - PublishDraft
+    - PutAwsServiceEvent
+    - PutCustomCharges
+    - PutEvent
+    - PutThirdPartyCost
+    - TagResource
+    - UntagResource
+    - UpdateApp
+    - UpdateAppPaymentRegistration
+    - UpdateMetric
+    - UpdateOneTimePrice
+    - UpdatePlan
+    ARNFormat: arn:aws:appmonetization:${Region}:${Account}:${ResourceType}/${ResourcePath}
+    ARNRegex: "^arn:aws:appmonetization:.+:.+:.+"
+    conditionKeys:
+    - aws:RequestTag/${TagKey}
+    - aws:ResourceTag/${TagKey}
+    - aws:TagKeys
+    HasResource: true
   AWS End User Messaging:
     StringPrefix: end-user-messaging
     Actions:
@@ -29487,6 +29551,7 @@ serviceMap:
     - ListClaimAddOns
     - ListClaims
     - ListEntitlements
+    - ListSeatAssignments
     - ListUsageLimits
     - ListUsagesAndLimits
     - ListUserSubscriptions
