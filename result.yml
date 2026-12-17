@@ -10066,6 +10066,7 @@ serviceMap:
     - ListCustomizations
     - ListProfiles
     - ListTagsForResource
+    - StartEnterpriseManagementOptIn
     - TagResource
     - TestOtelConnection
     - UntagResource
@@ -16142,6 +16143,7 @@ serviceMap:
     - AddPermission
     - AssociateRuntimeAlias
     - AssociateRuntimeVersion
+    - CancelDurableExecutionJob
     - CheckpointDurableExecution
     - ConnectMicrovm
     - CreateAlias
@@ -16192,6 +16194,7 @@ serviceMap:
     - GetCodeSigningConfig
     - GetDurableExecution
     - GetDurableExecutionHistory
+    - GetDurableExecutionJob
     - GetDurableExecutionState
     - GetEventSourceMapping
     - GetFunction
@@ -16228,6 +16231,7 @@ serviceMap:
     - ListAliases
     - ListCapacityProviders
     - ListCodeSigningConfigs
+    - ListDurableExecutionJobs
     - ListDurableExecutionsByFunction
     - ListEventSourceMappings
     - ListFunctionEventInvokeConfigs
@@ -16277,6 +16281,7 @@ serviceMap:
     - SendDurableExecutionCallbackHeartbeat
     - SendDurableExecutionCallbackSuccess
     - StopDurableExecution
+    - StopDurableExecutionsByFunction
     - SuspendMicrovm
     - TagResource
     - TerminateMicrovm
@@ -16306,6 +16311,7 @@ serviceMap:
     - aws:TagKeys
     - lambda:CodeSigningConfigArn
     - lambda:EventSourceToken
+    - lambda:ExecutionStatuses
     - lambda:FunctionArn
     - lambda:FunctionUrlAuthType
     - lambda:InvokedViaFunctionUrl
@@ -25605,6 +25611,7 @@ serviceMap:
     - kms:RecipientAttestation:PCR8
     - kms:RecipientAttestation:PCR8:ServiceName
     - kms:RecipientAttestation:PCR9
+    - kms:RecipientAttestationDocumentAgeInSeconds
     - kms:ReplicaRegion
     - kms:RequestAlias
     - kms:ResourceAliases
