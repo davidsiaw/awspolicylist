@@ -1197,6 +1197,7 @@ serviceMap:
     - CreateVodSource
     - DeleteChannel
     - DeleteChannelPolicy
+    - DeleteFunction
     - DeleteLiveSource
     - DeletePlaybackConfiguration
     - DeletePrefetchSchedule
@@ -1210,10 +1211,12 @@ serviceMap:
     - DescribeVodSource
     - GetChannelPolicy
     - GetChannelSchedule
+    - GetFunction
     - GetPlaybackConfiguration
     - GetPrefetchSchedule
     - ListAlerts
     - ListChannels
+    - ListFunctions
     - ListLiveSources
     - ListPlaybackConfigurations
     - ListPrefetchSchedules
@@ -1221,6 +1224,7 @@ serviceMap:
     - ListTagsForResource
     - ListVodSources
     - PutChannelPolicy
+    - PutFunction
     - PutPlaybackConfiguration
     - StartChannel
     - StopChannel
@@ -3005,6 +3009,7 @@ serviceMap:
     - CreateCustomVerificationEmailTemplate
     - CreateDedicatedIpPool
     - CreateDeliverabilityTestReport
+    - CreateDnsSetupUrl
     - CreateEmailIdentity
     - CreateEmailIdentityPolicy
     - CreateEmailTemplate
@@ -3046,9 +3051,11 @@ serviceMap:
     - GetEmailIdentityPolicies
     - GetEmailTemplate
     - GetExportJob
+    - GetHealth
     - GetImportJob
     - GetMessageInsights
     - GetMultiRegionEndpoint
+    - GetRecommendation
     - GetReputationEntity
     - GetSuppressedDestination
     - GetTenant
@@ -3065,6 +3072,7 @@ serviceMap:
     - ListExportJobs
     - ListImportJobs
     - ListMultiRegionEndpoints
+    - ListRecommendationEvents
     - ListRecommendations
     - ListReputationEntities
     - ListResourceTenants
@@ -3111,6 +3119,7 @@ serviceMap:
     - UpdateCustomVerificationEmailTemplate
     - UpdateEmailIdentityPolicy
     - UpdateEmailTemplate
+    - UpdateRecommendation
     - UpdateReputationEntityCustomerManagedStatus
     - UpdateReputationEntityPolicy
     ARNFormat: arn:aws:ses:${Region}:${Account}:${ResourceType}/${ResourceId}
@@ -14318,6 +14327,8 @@ serviceMap:
     - CreateFindingAggregator
     - CreateInsight
     - CreateMembers
+    - CreateProviderDeployment
+    - CreateProviderTenant
     - CreateTicketV2
     - DeclineInvitations
     - DeleteActionTarget
@@ -14330,6 +14341,8 @@ serviceMap:
     - DeleteInsight
     - DeleteInvitations
     - DeleteMembers
+    - DeleteProviderDeployment
+    - DeleteProviderTenant
     - DescribeActionTargets
     - DescribeHub
     - DescribeOrganizationConfiguration
@@ -14377,6 +14390,8 @@ serviceMap:
     - GetInvitationsCount
     - GetMasterAccount
     - GetMembers
+    - GetProviderDeployment
+    - GetProviderTenant
     - GetRecommendedPolicyV2
     - GetRemediationsV2
     - GetResourcesStatisticsV2
@@ -14406,15 +14421,19 @@ serviceMap:
     - ListInvitations
     - ListMembers
     - ListOrganizationAdminAccounts
+    - ListProviderDeployments
+    - ListProviderTenants
     - ListSecurityControlDefinitions
     - ListStandardsControlAssociations
     - ListTagsForResource
     - PutCSPMOrganizationsImportStatus
+    - PutProviderParameters
     - SendFindingEvents
     - SendInsightEvents
     - StartConfigurationPolicyAssociation
     - StartConfigurationPolicyDisassociation
     - StartExportJobV2
+    - StartProviderDeployment
     - TagResource
     - UntagResource
     - UpdateActionTarget
@@ -14427,6 +14446,8 @@ serviceMap:
     - UpdateFindings
     - UpdateInsight
     - UpdateOrganizationConfiguration
+    - UpdateProviderDeployment
+    - UpdateProviderTenant
     - UpdateSecurityControl
     - UpdateSecurityHubConfiguration
     - UpdateSecurityHubV2
@@ -23976,15 +23997,21 @@ serviceMap:
     - GetContractInformation
     - GetCreditAllocationHistory
     - GetCredits
+    - GetCumulativeTracking
     - GetEnterpriseSupportChargeSummary
     - GetEnterpriseSupportContractDetails
+    - GetForecastTracking
     - GetIAMAccessPreference
+    - GetMonthlyTracking
+    - GetPayerTracking
     - GetResourcePolicy
     - GetSellerOfRecord
+    - ListAccountContractMappings
     - ListBillingViewSegments
     - ListBillingViews
     - ListBusinessSupportAccountCharges
     - ListBusinessSupportSubscriptionHistory
+    - ListContractClins
     - ListContracts
     - ListContractualInvestmentAttestations
     - ListContractualInvestmentSummaries
