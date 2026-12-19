@@ -8502,6 +8502,7 @@ serviceMap:
     - GetInvoiceUnit
     - GetProcurementPortalPreference
     - ListInvoiceCorrections
+    - ListInvoiceLineItems
     - ListInvoiceSummaries
     - ListInvoiceUnits
     - ListProcurementPortalPreferences
@@ -8523,6 +8524,7 @@ serviceMap:
     - aws:RequestTag/${TagKey}
     - aws:ResourceTag/${TagKey}
     - aws:TagKeys
+    - invoicing:ContractId
     HasResource: true
   Amazon Security Lake:
     StringPrefix: securitylake
@@ -18056,6 +18058,7 @@ serviceMap:
     - sagemaker:ModelArn
     - sagemaker:ModelLifeCycle:Stage
     - sagemaker:ModelLifeCycle:StageStatus
+    - sagemaker:ModelMonitorJobDefinitionName
     - sagemaker:NetworkIsolation
     - sagemaker:NotebookInstanceLifecycleConfigArns
     - sagemaker:OutputKmsKey
@@ -19768,6 +19771,7 @@ serviceMap:
     - TagUser
     - TagWorkloadIdentityProvider
     - TagWorkloadIdentityTemplate
+    - TestRequestAuthorizationPolicies
     - UntagInstanceProfile
     - UntagMFADevice
     - UntagOpenIDConnectProvider
