@@ -28967,6 +28967,7 @@ serviceMap:
     - DescribeFHIRExportJob
     - DescribeFHIRExportJobWithGet
     - DescribeFHIRImportJob
+    - DescribeFHIRProviderMemberMatchJob
     - ExpandValueSetWithGet
     - ExpandValueSetWithPost
     - GenerateDocumentWithGet
@@ -29006,6 +29007,7 @@ serviceMap:
     - StartFHIRExportJobWithGet
     - StartFHIRExportJobWithPost
     - StartFHIRImportJob
+    - StartFHIRProviderMemberMatchJob
     - SubmitPreAuthClaim
     - TagResource
     - TransformData
