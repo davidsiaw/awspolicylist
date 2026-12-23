@@ -2551,6 +2551,8 @@ serviceMap:
     - ClaimPhoneNumber
     - CompleteAttachedFileUpload
     - CreateAgentStatus
+    - CreateAnalyticsDashboard
+    - CreateAnalyticsWidget
     - CreateAttachedFile
     - CreateAuthenticationProfile
     - CreateContact
@@ -2592,6 +2594,8 @@ serviceMap:
     - CreateWorkspace
     - CreateWorkspacePage
     - DeactivateEvaluationForm
+    - DeleteAnalyticsDashboard
+    - DeleteAnalyticsWidget
     - DeleteAttachedFile
     - DeleteContactEvaluation
     - DeleteContactFlow
@@ -2630,6 +2634,8 @@ serviceMap:
     - DeleteWorkspaceMedia
     - DeleteWorkspacePage
     - DescribeAgentStatus
+    - DescribeAnalyticsDashboard
+    - DescribeAnalyticsWidget
     - DescribeAttachedFilesConfiguration
     - DescribeAuthenticationProfile
     - DescribeContact
@@ -2705,8 +2711,10 @@ serviceMap:
     - ImportPhoneNumber
     - ImportWorkspaceMedia
     - ListAgentStatuses
+    - ListAnalyticsDashboards
     - ListAnalyticsDataAssociations
     - ListAnalyticsDataLakeDataSets
+    - ListAnalyticsWidgets
     - ListApprovedOrigins
     - ListAssociatedContacts
     - ListAttachedFilesConfigurations
@@ -2785,6 +2793,8 @@ serviceMap:
     - ResumeContact
     - ResumeContactRecording
     - SearchAgentStatuses
+    - SearchAnalyticsDashboards
+    - SearchAnalyticsWidgets
     - SearchAvailablePhoneNumbers
     - SearchContactEvaluations
     - SearchContactFlowModules
@@ -2845,6 +2855,10 @@ serviceMap:
     - UntagContact
     - UntagResource
     - UpdateAgentStatus
+    - UpdateAnalyticsDashboardContent
+    - UpdateAnalyticsDashboardMetadata
+    - UpdateAnalyticsWidgetContent
+    - UpdateAnalyticsWidgetMetadata
     - UpdateAttachedFilesConfiguration
     - UpdateAuthenticationProfile
     - UpdateContact
@@ -11895,12 +11909,14 @@ serviceMap:
     - CreateIntegration
     - CreatePackageDecision
     - CreatePentest
+    - CreatePrivateConnection
     - CreateSupplyChainPolicy
     - CreateSupplyChainPolicyException
     - CreateTargetDomain
     - DeleteCollector
     - DeleteEnvironment
     - DeleteIntegration
+    - DeletePrivateConnection
     - DeleteSupplyChainPolicy
     - DeleteSupplyChainPolicyException
     - DeleteTargetDomain
@@ -11914,6 +11930,9 @@ serviceMap:
     - GetEnvironment
     - GetIntegration
     - GetPackageDecision
+    - GetPentestEstimate
+    - GetPrivateConnection
+    - GetProviderRegistrationManifest
     - GetResourcePolicy
     - GetSupplyChainManagedPolicy
     - GetSupplyChainPolicy
@@ -11941,16 +11960,20 @@ serviceMap:
     - ListPentestThreatModelRuns
     - ListPentestThreats
     - ListPentests
+    - ListPrivateConnections
     - ListSupplyChainPolicies
     - ListSupplyChainPolicyExceptions
     - ListTagsForResource
     - ListTargetDomains
     - PutResourcePolicy
+    - ResumePentestJob
     - StartIntegrationAuthorization
     - StartPentestCodeRemediation
+    - StartPentestEstimationRun
     - StartPentestJob
     - StartPentestLoginValidationRun
     - StartPentestThreatModelRun
+    - StopPentestEstimationRun
     - StopPentestJob
     - StopPentestThreatModelRun
     - TagResource
@@ -11962,6 +11985,7 @@ serviceMap:
     - UpdatePentestDiscoveredDomains
     - UpdatePentestFinding
     - UpdatePentestIntegratedResources
+    - UpdatePrivateConnectionCertificate
     - UpdateSupplyChainPolicy
     - UpdateSupplyChainPolicyException
     - UpdateTargetDomain
@@ -30400,12 +30424,14 @@ serviceMap:
     - AcceptPrimaryEmailUpdate
     - CloseAccount
     - DeleteAlternateContact
+    - DeleteMpaConfiguration
     - DisableRegion
     - EnableRegion
     - GetAccountInformation
     - GetAlternateContact
     - GetContactInformation
     - GetGovCloudAccountInformation
+    - GetMpaConfiguration
     - GetPrimaryEmail
     - GetPrimaryEmailUpdateStatus
     - GetRegionOptStatus
@@ -30413,6 +30439,7 @@ serviceMap:
     - PutAccountName
     - PutAlternateContact
     - PutContactInformation
+    - PutMpaConfiguration
     - ReopenAccount
     - SendPhoneNumberVerification
     - StartPrimaryEmailUpdate
@@ -30424,6 +30451,7 @@ serviceMap:
     - account:AccountResourceOrgTags/${TagKey}
     - account:AlternateContactTypes
     - account:EmailTargetDomain
+    - account:MpaApprovalTeamArn
     - account:TargetRegion
     HasResource: true
 policyTypes:
